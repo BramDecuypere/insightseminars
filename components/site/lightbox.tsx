@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import type { ImageAsset, Locale } from '@/lib/content/types'
+import { localized } from '@/lib/localized'
 
 /**
  * Full-image viewer for `PhotoGrid` (brief §4). Built on shadcn `Dialog`, so
@@ -33,8 +34,8 @@ export function Lightbox({
   const image = images[index]
   if (!image) return null
 
-  const alt = (locale === 'en' ? image.alt?.en : image.alt?.nl) || image.alt?.nl || ''
-  const caption = (locale === 'en' ? image.caption?.en : image.caption?.nl) || image.caption?.nl
+  const alt = localized(image.alt, locale) || ''
+  const caption = localized(image.caption, locale)
 
   const goPrev = () => onIndexChange((index - 1 + images.length) % images.length)
   const goNext = () => onIndexChange((index + 1) % images.length)

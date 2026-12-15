@@ -10,6 +10,7 @@ import type {
   LegalKind,
   VideoClip,
 } from './types'
+import { localized } from '@/lib/localized'
 
 /**
  * Content getters (brief Prompt 1 §5, §8.1). Pages may only read content
@@ -35,14 +36,14 @@ function isPlaceholder(value: string): boolean {
 /** Resolve a localized field, always falling back to Dutch (§5.1). */
 export function pick(field: LocaleString | undefined, locale: Locale): string {
   if (!field) return ''
-  const value = (locale === 'en' ? field.en : field.nl) || field.nl || ''
+  const value = localized(field, locale) || ''
   return isPlaceholder(value) ? '' : value
 }
 
 /** Resolve localized rich text (paragraph array) with Dutch fallback. */
 export function pickRich(field: LocaleRichText | undefined, locale: Locale): string[] {
   if (!field) return []
-  const value = (locale === 'en' ? field.en : field.nl) || field.nl || []
+  const value = localized(field, locale) || []
   return value.filter((p) => !isPlaceholder(p))
 }
 

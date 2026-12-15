@@ -16,6 +16,7 @@
     "seed": "tsx scripts/seed.ts",
     "migrate:people": "tsx scripts/migrate-people.ts",
     "migrate:testimonial-programs": "tsx scripts/migrate-testimonial-programs.ts",
+    "migrate:fr": "tsx scripts/migrate-fr.ts",
     "typegen": "sanity schema extract --enforce-required-fields && sanity typegen generate"
   },
   "dependencies": {

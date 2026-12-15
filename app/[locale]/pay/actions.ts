@@ -3,6 +3,7 @@
 import { findRegistration, updateRegistration } from '@/lib/integrations/sheets'
 import { createPayment } from '@/lib/integrations/mollie'
 import { verifyPayToken } from '@/lib/domain/paylink'
+import { toLocale } from '@/lib/localized'
 
 /**
  * Start a Mollie payment from a personal pay link (brief §7.1). The amount is
@@ -33,7 +34,7 @@ export async function createPayLinkPayment(
   const outstanding = num(row.openstaand_eur)
   if (outstanding <= 0) return { ok: false, error: 'paid' }
 
-  const locale = String(row.taal ?? '') === 'en' ? 'en' : 'nl'
+  const locale = toLocale(String(row.taal ?? ''))
   const eventTitle = String(row.activiteit ?? '')
   const name = String(row.contact_naam ?? '')
 

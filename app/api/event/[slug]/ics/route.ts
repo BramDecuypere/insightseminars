@@ -1,6 +1,7 @@
 import { getEventBySlug, getProgramBySlug, getVenueById, pick } from '@/lib/content'
 import type { Locale } from '@/lib/content/types'
 import { buildIcs } from '@/lib/integrations/ics'
+import { toLocale } from '@/lib/localized'
 
 /**
  * Public "add to calendar" file for an event (brief §7.1). Calendar details of
@@ -14,7 +15,7 @@ type Params = { params: Promise<{ slug: string }> }
 
 export async function GET(req: Request, { params }: Params) {
   const { slug } = await params
-  const locale = (new URL(req.url).searchParams.get('locale') === 'en' ? 'en' : 'nl') as Locale
+  const locale: Locale = toLocale(new URL(req.url).searchParams.get('locale'))
 
   const event = await getEventBySlug(slug)
   if (!event) return new Response('Not found', { status: 404 })

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const l = locale as Locale
   const t = await getTranslations({ locale, namespace: "seminarsPage" })
   return buildMetadata({
-    title: "Seminars | Insight Seminars België",
+    title: t("title"),
     description: t("lead"),
     href: "/seminars",
     locale: l,

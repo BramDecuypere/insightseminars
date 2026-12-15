@@ -47,7 +47,7 @@ export async function SiteHeader() {
             href={{ pathname: '/agenda', query: { type: 'infoSessions' } }}
             className={cn(buttonVariants({ variant: 'primary', size: 'sm' }))}
           >
-            {t('infoSession')}
+            {t('infoSessionShort')}
           </Link>
         </div>
 

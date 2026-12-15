@@ -31,6 +31,8 @@ const schema = z.object({
   BREVO_LIST_ID_EN: z.string().optional(),
   BREVO_DOI_TEMPLATE_ID_NL: z.string().optional(),
   BREVO_DOI_TEMPLATE_ID_EN: z.string().optional(),
+  BREVO_LIST_ID_FR: z.string().optional(),
+  BREVO_DOI_TEMPLATE_ID_FR: z.string().optional(),
 
   // Invoicing fallback.
   INVOICE_EMAIL: z.string().default('info@insightseminars.be'),

@@ -19,9 +19,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'faqPage' })
   return buildMetadata({
     title:
-      l === 'en'
-        ? 'FAQ | Insight Seminars België'
-        : 'Veelgestelde vragen | Insight Seminars België',
+      {
+        nl: 'Veelgestelde vragen',
+        en: 'FAQ',
+        fr: 'Questions fréquentes',
+      }[l],
     description: t('lead'),
     href: '/faq',
     locale: l,

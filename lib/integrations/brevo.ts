@@ -65,13 +65,14 @@ export async function sendEmail(input: SendEmailInput): Promise<void> {
 
 export interface NewsletterInput {
   email: string
-  locale: 'nl' | 'en'
+  locale: 'nl' | 'en' | 'fr'
 }
 
 /** Start Brevo's double opt-in flow for the newsletter (brief §7.5). */
 export async function startDoubleOptin({ email, locale }: NewsletterInput): Promise<boolean> {
-  const listKey = locale === 'en' ? 'BREVO_LIST_ID_EN' : 'BREVO_LIST_ID_NL'
-  const templateKey = locale === 'en' ? 'BREVO_DOI_TEMPLATE_ID_EN' : 'BREVO_DOI_TEMPLATE_ID_NL'
+  const suffix = locale.toUpperCase() as 'NL' | 'EN' | 'FR'
+  const listKey = `BREVO_LIST_ID_${suffix}` as const
+  const templateKey = `BREVO_DOI_TEMPLATE_ID_${suffix}` as const
   if (!hasKeys(['BREVO_API_KEY', listKey, templateKey], 'Brevo newsletter')) {
     // No subscriber address in the log (brief §11: no personal data in logs).
     console.log(`[v0] (brevo stub) double opt-in skipped (${locale})`)
@@ -80,10 +81,9 @@ export async function startDoubleOptin({ email, locale }: NewsletterInput): Prom
     // returning false surfaces the error state instead of faking a confirmation.
     return !isProd
   }
-  const redirect =
-    locale === 'en'
-      ? `${env.NEXT_PUBLIC_SITE_URL}/en/newsletter/confirmed`
-      : `${env.NEXT_PUBLIC_SITE_URL}/nl/nieuwsbrief/bevestigd`
+  const redirect = `${env.NEXT_PUBLIC_SITE_URL}${
+    { nl: '/nl/nieuwsbrief/bevestigd', en: '/en/newsletter/confirmed', fr: '/fr/newsletter/confirmee' }[locale]
+  }`
   const res = await fetch(`${API}/contacts/doubleOptinConfirmation`, {
     method: 'POST',
     headers: {

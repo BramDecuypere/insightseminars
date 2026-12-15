@@ -4,18 +4,20 @@
  * generates matching GROQ/TypeGen types. Personal data never appears here.
  */
 
-export type Locale = 'nl' | 'en'
+export type Locale = 'nl' | 'en' | 'fr'
 
-/** Field-level translation wrappers (§5.1). Dutch is required, English optional. */
+/** Field-level translation wrappers (§5.1). Dutch is required, English and French optional. */
 export interface LocaleString {
   nl: string
   en?: string
+  fr?: string
 }
 export type LocaleText = LocaleString
 /** Simplified rich text: an array of paragraphs per language (Sanity uses Portable Text). */
 export interface LocaleRichText {
   nl: string[]
   en?: string[]
+  fr?: string[]
 }
 
 export interface ImageAsset {
@@ -39,7 +41,7 @@ export interface VideoClip {
   file?: string
   youtubeUrl?: string
   poster?: ImageAsset
-  captions?: { nl?: string; en?: string }
+  captions?: { nl?: string; en?: string; fr?: string }
   title?: LocaleString
   speaker?: string
   consentConfirmed: boolean
@@ -94,7 +96,7 @@ export interface Program {
 }
 
 export type EventType = 'seminar' | 'teenSeminar' | 'infoSession' | 'workshop' | 'event'
-export type EventLanguage = 'nl' | 'en' | 'en-nl' | 'nl-en'
+export type EventLanguage = 'nl' | 'en' | 'fr' | 'en-nl' | 'nl-en' | 'fr-nl' | 'nl-fr'
 export type RegistrationStatus = 'open' | 'almostFull' | 'full' | 'closed'
 export type PaymentTiming = 'immediate' | 'later'
 

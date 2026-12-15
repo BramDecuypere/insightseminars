@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const l = locale as Locale
   const page = await getLegalPage('safeguarding')
-  const title = page ? `${pick(page.title, l)} | Insight Seminars België` : 'Safeguarding'
+  const title = page ? pick(page.title, l) : 'Safeguarding'
   return buildMetadata({ title, href: '/safeguarding', locale: l })
 }
 

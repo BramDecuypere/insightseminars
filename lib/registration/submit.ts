@@ -7,6 +7,7 @@ import {
   getSettings,
   getVenueById,
   pick,
+  pickRich,
 } from '@/lib/content'
 import type { InsightEvent, Locale, SiteSettings } from '@/lib/content/types'
 import { registrationState } from '@/lib/domain/events'
@@ -29,11 +30,30 @@ import { optionId, resolveFlow, type FlowContext } from './flow'
 import { makeRegistrationSchema, type RegistrationInput } from './schema'
 import type { ConfirmationState, SubmitResult } from './types'
 
-const LANGUAGE_LABEL: Record<InsightEvent['language'], { nl: string; en: string }> = {
-  nl: { nl: 'Nederlands', en: 'Dutch' },
-  en: { nl: 'Engels', en: 'English' },
-  'en-nl': { nl: 'Engels, met vertaling naar het Nederlands', en: 'English, with Dutch translation' },
-  'nl-en': { nl: 'Nederlands, met vertaling naar het Engels', en: 'Dutch, with English translation' },
+const LANGUAGE_LABEL: Record<InsightEvent['language'], Record<Locale, string>> = {
+  nl: { nl: 'Nederlands', en: 'Dutch', fr: 'Néerlandais' },
+  en: { nl: 'Engels', en: 'English', fr: 'Anglais' },
+  fr: { nl: 'Frans', en: 'French', fr: 'Français' },
+  'en-nl': {
+    nl: 'Engels, met vertaling naar het Nederlands',
+    en: 'English, with Dutch translation',
+    fr: 'Anglais, avec traduction en néerlandais',
+  },
+  'nl-en': {
+    nl: 'Nederlands, met vertaling naar het Engels',
+    en: 'Dutch, with English translation',
+    fr: 'Néerlandais, avec traduction en anglais',
+  },
+  'fr-nl': {
+    nl: 'Frans, met vertaling naar het Nederlands',
+    en: 'French, with Dutch translation',
+    fr: 'Français, avec traduction en néerlandais',
+  },
+  'nl-fr': {
+    nl: 'Nederlands, met vertaling naar het Frans',
+    en: 'Dutch, with French translation',
+    fr: 'Néerlandais, avec traduction en français',
+  },
 }
 
 const num = (s: string): number => {
@@ -390,7 +410,7 @@ export async function runSubmitRegistration(payload: {
       facilitators: facilitatorNames || undefined,
       language: LANGUAGE_LABEL[event.language]?.[locale],
       registrationId,
-      emailInfo: event.emailInfo ? pick({ nl: (event.emailInfo.nl ?? []).join('\n'), en: (event.emailInfo.en ?? []).join('\n') }, locale) : undefined,
+      emailInfo: event.emailInfo ? pickRich(event.emailInfo, locale).join('\n') : undefined,
       iban,
       accountHolder,
       ogm,

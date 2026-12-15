@@ -5,6 +5,7 @@ import { formatDate, formatDateRange } from '@/lib/domain/dates'
 import { formatEuro } from '@/lib/format'
 import type { SheetRow } from '@/lib/integrations/sheets'
 import type { RegistrationEmailData } from '@/emails/templates'
+import { toLocale } from '@/lib/localized'
 
 /**
  * Rebuild the data a registration email needs from a Google Sheets row (brief
@@ -38,7 +39,7 @@ export interface RowEmailContext {
 }
 
 export async function buildRowEmailContext(row: SheetRow): Promise<RowEmailContext> {
-  const locale = (s(row.taal) === 'en' ? 'en' : 'nl') as Locale
+  const locale: Locale = toLocale(s(row.taal))
   const slug = s(row.activiteit_slug)
   const eventTitle = s(row.activiteit)
   const registrationId = s(row.registratie_id)

@@ -36,7 +36,7 @@ export function FaqList({ faqs, locale }: { faqs: Faq[]; locale: Locale }) {
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-leisteen underline underline-offset-4 hover:text-inkt"
                 >
                   <Link2 className="size-4" aria-hidden />
-                  {pick({ nl: 'Link naar deze vraag', en: 'Link to this question' }, locale)}
+                  {pick({ nl: 'Link naar deze vraag', en: 'Link to this question', fr: 'Lien vers cette question' }, locale)}
                 </a>
               </div>
             </details>

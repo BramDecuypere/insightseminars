@@ -14,17 +14,18 @@ type SwitcherProps = {
   className?: string
   /** Use dark-on-light colors, for placement on a papier surface (e.g. the header, footer). */
   onLight?: boolean
-  /** compact = "NL | EN" (header), full = "Nederlands | English" (mobile sheet), footer = full without the globe icon. */
+  /** compact = "NL | EN | FR" (header), full = "Nederlands | English | Français" (mobile sheet), footer = full without the globe icon. */
   variant?: Variant
 }
 
 const localeLabels: Record<string, { short: string; full: string }> = {
   nl: { short: 'NL', full: 'Nederlands' },
   en: { short: 'EN', full: 'English' },
+  fr: { short: 'FR', full: 'Français' },
 }
 
 /**
- * Plain NL / EN text switch, no flags (brief §4). Renders real localized
+ * Plain NL / EN / FR text switch, no flags (brief §4). Renders real localized
  * links (works without JS, keeps the query string) instead of a JS-only
  * router.replace. useSearchParams requires a Suspense boundary, so the
  * outer component wraps this with a query-less fallback.
@@ -42,7 +43,11 @@ function LanguageSwitcherLinks({
 
   return (
     <div
-      className={cn('flex items-center gap-2 text-sm', className)}
+      className={cn(
+        'flex items-center text-sm',
+        variant === 'full' ? 'flex-wrap gap-x-1' : 'gap-2',
+        className,
+      )}
       role="group"
       aria-label={t('language')}
     >
@@ -57,7 +62,10 @@ function LanguageSwitcherLinks({
         const label = localeLabels[locale]
 
         return (
-          <span key={locale} className="flex items-center gap-2">
+          <span
+            key={locale}
+            className={cn('flex items-center', variant === 'full' ? 'gap-1' : 'gap-2')}
+          >
             {i > 0 && (
               <span
                 className={onLight ? 'text-leisteen/50' : 'text-papier/40'}
@@ -75,7 +83,8 @@ function LanguageSwitcherLinks({
               aria-label={label.full}
               aria-current={isActive ? 'true' : undefined}
               className={cn(
-                'flex min-h-11 items-center rounded-sm px-1.5 font-semibold transition-colors',
+                'flex min-h-11 items-center rounded-sm font-semibold transition-colors',
+                variant === 'full' ? 'px-1' : 'px-1.5',
                 isActive
                   ? onLight
                     ? 'text-inkt'

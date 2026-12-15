@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const MESSAGES_DIR = join(process.cwd(), 'messages')
-const LOCALES = ['nl', 'en'] as const
+const LOCALES = ['nl', 'en', 'fr'] as const
 
 type Json = Record<string, unknown>
 

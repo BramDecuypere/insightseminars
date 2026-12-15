@@ -25,11 +25,12 @@ const LIJN = '#DADCE8'
 const FONT =
   "'Proza Libre', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
 
-export type EmailLocale = 'nl' | 'en'
+export type EmailLocale = 'nl' | 'en' | 'fr'
 
 const SIGN_OFF: Record<EmailLocale, string> = {
   nl: 'Het team van Insight Seminars België',
   en: 'The Insight Seminars België team',
+  fr: 'L’équipe d’Insight Seminars België',
 }
 
 export function EmailShell({
@@ -42,7 +43,7 @@ export function EmailShell({
   children: ReactNode
 }) {
   return (
-    <Html lang={locale === 'nl' ? 'nl-BE' : 'en'}>
+    <Html lang={{ nl: 'nl-BE', en: 'en', fr: 'fr-BE' }[locale]}>
       <Head />
       <Preview>{preview}</Preview>
       <Body style={{ backgroundColor: '#F2F3F8', margin: 0, padding: 0, fontFamily: FONT }}>

@@ -1,6 +1,7 @@
 import type { InsightEvent, Locale, PriceOption } from '@/lib/content/types'
 import { isFree, lowestPrice, visibleOptions } from '@/lib/domain/pricing'
 import { registrationState } from '@/lib/domain/events'
+import { localized } from '@/lib/localized'
 
 /**
  * Registration flow context (brief §7.1–7.3). Computed once on the server from
@@ -76,7 +77,7 @@ export function resolveFlow(params: {
   const options: FlowOption[] = visible.map((o) => ({
     id: optionId(o),
     kind: o.kind,
-    label: locale === 'en' ? o.label.en || o.label.nl : o.label.nl,
+    label: localized(o.label, locale) ?? o.label.nl,
     amount: o.amount,
     requiresGraduate: Boolean(o.requiresGraduate),
     validUntil: o.validUntil,

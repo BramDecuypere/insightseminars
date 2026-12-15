@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useState } from 'react'
 import type { ImageAsset, Locale, VideoClip as Clip } from '@/lib/content/types'
 import { youtubeId } from '@/lib/youtube'
+import { localized } from '@/lib/localized'
 
 /**
  * Click-to-load video (brief §5.2, §9.4). No YouTube or media request happens
@@ -28,12 +29,10 @@ export function VideoClip({
 
   const posterAsset = clip?.poster ?? poster
   const posterAlt =
-    (locale === 'en' ? posterAsset?.alt?.en : posterAsset?.alt?.nl) ||
-    posterAsset?.alt?.nl ||
-    ''
+    localized(posterAsset?.alt, locale) || ''
   const clipTitle = clip?.title
   const captionText =
-    caption ?? (clipTitle ? (locale === 'en' ? clipTitle.en : clipTitle.nl) : undefined)
+    caption ?? localized(clipTitle, locale)
 
   // No clip: static poster figure, no play affordance.
   if (!clip) {
@@ -52,7 +51,7 @@ export function VideoClip({
     )
   }
 
-  const vtt = clip.captions ? (locale === 'en' ? clip.captions.en : clip.captions.nl) : undefined
+  const vtt = localized(clip.captions, locale)
 
   return (
     <figure className="overflow-hidden rounded-panel border border-lijn">

@@ -12,9 +12,9 @@ export const newsletterSchema = z.object({
   website: z.string().max(0, 'honeypot').optional().default(''),
   formLoadedAt: z.number().optional().default(0),
   email: z.string().trim().regex(EMAIL_RE, 'email'),
-  locale: z.enum(['nl', 'en']),
+  locale: z.enum(['nl', 'en', 'fr']),
 })
 
 export type NewsletterFormInput = z.infer<typeof newsletterSchema>
 
-export type NewsletterResult = { ok: true } | { ok: false; error: 'generic' }
+export type NewsletterResult = { ok: true } | { ok: false; error: 'generic' | 'email' }
