@@ -38,7 +38,13 @@ const schema = z.object({
   INVOICE_EMAIL: z.string().default('info@insightseminars.be'),
 })
 
-const parsed = schema.safeParse(process.env)
+// The Brevo key for the Insight Seminars account is stored under its own name
+// in Vercel (sensitive variables can't be renamed there). Prefer it over the
+// generic BREVO_API_KEY so the old account's key is never used by accident.
+const parsed = schema.safeParse({
+  ...process.env,
+  BREVO_API_KEY: process.env.BREVO_API_KEY_INSIGHT_SEMINARS || process.env.BREVO_API_KEY,
+})
 
 if (!parsed.success) {
   // Only the defaulted/public vars can fail here; surface it loudly but do not
