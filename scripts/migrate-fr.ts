@@ -63,7 +63,31 @@ function collectTranslations(node: unknown, out: Map<string, LocaleValue>) {
   Object.values(node).forEach((child) => collectTranslations(child, out))
 }
 
-type Plan = { set: Record<string, LocaleValue>; skipped: string[] }
+type Block = { _type: 'block'; children?: { text?: string }[] }
+
+/** Portable Text (rich text fields such as FAQ answers) is stored as blocks. */
+const isBlocks = (value: unknown): value is Block[] =>
+  Array.isArray(value) &&
+  value.length > 0 &&
+  value.every((item) => isRecord(item) && item._type === 'block')
+
+/** One plain-text paragraph per block, matching the seed's string[] shape. */
+const blocksToText = (blocks: Block[]): string[] =>
+  blocks.map((block) => (block.children ?? []).map((span) => span.text ?? '').join(''))
+
+const randomKey = () => Math.random().toString(36).slice(2, 14)
+
+/** Seed paragraphs -> Portable Text blocks, the same shape scripts/seed.ts writes. */
+const textToBlocks = (paragraphs: LocaleValue) =>
+  (Array.isArray(paragraphs) ? paragraphs : [paragraphs]).map((text) => ({
+    _type: 'block',
+    _key: randomKey(),
+    style: 'normal',
+    markDefs: [],
+    children: [{ _type: 'span', _key: randomKey(), text, marks: [] }],
+  }))
+
+type Plan = { set: Record<string, unknown>; skipped: string[] }
 
 function planPatches(node: unknown, path: string, translations: Map<string, LocaleValue>, plan: Plan) {
   if (Array.isArray(node)) {
@@ -75,12 +99,18 @@ function planPatches(node: unknown, path: string, translations: Map<string, Loca
   }
   if (!isRecord(node)) return
 
-  if (isLocaleValue(node.nl)) {
+  const rich = isBlocks(node.nl)
+  const dutch: LocaleValue | undefined = rich
+    ? blocksToText(node.nl as Block[])
+    : isLocaleValue(node.nl)
+      ? node.nl
+      : undefined
+  if (dutch !== undefined) {
     const current = node[target]
     const hasTarget = Array.isArray(current) ? current.length > 0 : Boolean(current)
-    if (!hasTarget && (Array.isArray(node.nl) ? node.nl.length > 0 : node.nl.trim())) {
-      const translated = translations.get(serialize(node.nl))
-      if (translated) plan.set[`${path}.${target}`] = translated
+    if (!hasTarget && (Array.isArray(dutch) ? dutch.length > 0 : dutch.trim())) {
+      const translated = translations.get(serialize(dutch))
+      if (translated) plan.set[`${path}.${target}`] = rich ? textToBlocks(translated) : translated
       else plan.skipped.push(path)
     }
   }
