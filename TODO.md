@@ -51,6 +51,8 @@
 
 ## Found in the review of 2026-12-15
 
+- [ ] Redirect the Dutch domain to the Belgian site. The code already 301s every `insightseminars.nl` / `www.insightseminars.nl` path to the matching `.be` page (`lib/legacy-redirects.ts`, `next.config.ts`), but neither .nl domain is on the Vercel project yet. Steps: Vercel → project → Settings → Domains → add `insightseminars.nl` and `www.insightseminars.nl` *without* a Vercel redirect (so the per-path map in the code is used), then set the DNS records Vercel shows at the .nl registrar (apex `A`, `www` `CNAME`). Check with an old URL that it lands on the right `.be` page
+
 - [ ] Delete the old `BREVO_API_KEY` rows in Vercel (production, preview, development). The site now reads `BREVO_API_KEY_INSIGHT_SEMINARS` first
 - [ ] Edit the French text that is already in Sanity Studio (the repo fixes in PR 30 only changed the seed)
 - [ ] 36 seed fields in `lib/content/mock.ts` had no English, so the live English FAQ and programme pages showed Dutch. English is now in the seed; run `pnpm migrate:en` once (needs `SANITY_API_WRITE_TOKEN`) to copy it into Sanity
