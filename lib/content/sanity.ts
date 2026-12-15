@@ -1,6 +1,7 @@
 import { sanityFetch } from '@/sanity/lib/fetch'
 import { imageUrl } from '@/sanity/lib/image'
 import * as q from '@/sanity/lib/queries'
+import { blockToMarkup } from './legal-markup'
 import type {
   AboutPage,
   CaptionedPhoto,
@@ -49,25 +50,30 @@ function gallery(value: unknown): ImageAsset[] | undefined {
   return mapped.length ? mapped : undefined
 }
 
-/** Portable Text blocks -> plain-text paragraphs (one string per block). */
-function blocks(value: unknown): string[] {
+/**
+ * Portable Text blocks -> plain-text paragraphs (one string per block). With
+ * `markup`, headings and list items keep a "## " / "- " prefix (legal pages).
+ */
+function blocks(value: unknown, markup = false): string[] {
   if (!Array.isArray(value)) return []
   return value
     .filter((b) => b && (b as { _type?: string })._type === 'block')
     .map((b) =>
-      ((b as { children?: { text?: string }[] }).children ?? [])
-        .map((c) => c.text ?? '')
-        .join(''),
+      markup
+        ? blockToMarkup(b)
+        : ((b as { children?: { text?: string }[] }).children ?? [])
+            .map((c) => c.text ?? '')
+            .join(''),
     )
     .filter((s) => s.trim().length > 0)
 }
 
-function rich(value: unknown): LocaleRichText | undefined {
+function rich(value: unknown, markup = false): LocaleRichText | undefined {
   const v = value as { nl?: unknown; en?: unknown; fr?: unknown } | undefined
   if (!v) return undefined
-  const nl = blocks(v.nl)
-  const en = v.en ? blocks(v.en) : undefined
-  const fr = v.fr ? blocks(v.fr) : undefined
+  const nl = blocks(v.nl, markup)
+  const en = v.en ? blocks(v.en, markup) : undefined
+  const fr = v.fr ? blocks(v.fr, markup) : undefined
   return { nl, ...(en && en.length ? { en } : {}), ...(fr && fr.length ? { fr } : {}) }
 }
 
@@ -299,7 +305,7 @@ export async function getLegalPage(kind: LegalKind): Promise<LegalPage | null> {
     tags: ['sanity:legalPage'],
   })
   if (!l) return null
-  return { ...l, body: rich(l.body) } as LegalPage
+  return { ...l, body: rich(l.body, true) } as LegalPage
 }
 
 export async function getTestimonials(): Promise<Testimonial[]> {

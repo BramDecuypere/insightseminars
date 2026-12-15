@@ -217,6 +217,10 @@ export interface SiteSettings {
   registeredOffice?: string
   enterpriseNumber?: string
   rprCourt?: string
+  /** Safeguarding contact (vertrouwenspersoon), shown on the safeguarding page. */
+  safeguardingName?: string
+  safeguardingEmail?: string
+  safeguardingPhone?: string
   email: string
   phone?: string
   iban?: string

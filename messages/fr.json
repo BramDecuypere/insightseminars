@@ -425,6 +425,7 @@
   },
   "legal": {
     "placeholder": "Ce texte sera publié prochainement.",
-    "safeguardingPlaceholder": "Cette politique sera publiée prochainement."
+    "safeguardingPlaceholder": "Cette politique sera publiée prochainement.",
+    "missing": "à compléter"
   }
 }

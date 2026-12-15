@@ -425,6 +425,7 @@
   },
   "legal": {
     "placeholder": "This text will be published soon.",
-    "safeguardingPlaceholder": "This policy will be published soon."
+    "safeguardingPlaceholder": "This policy will be published soon.",
+    "missing": "to be completed"
   }
 }
