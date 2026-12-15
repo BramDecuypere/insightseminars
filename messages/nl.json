@@ -240,6 +240,7 @@
       "closed": "Inschrijven voor deze datum kan niet meer.",
       "vat": "Vul een geldig ondernemingsnummer in, bijvoorbeeld BE0123456789.",
       "amount": "Vul een bedrag in euro in, bijvoorbeeld 150.",
+      "duplicate": "Je bent al ingeschreven voor deze activiteit (referentie {reference}). Kijk in je mailbox voor de bevestiging, of mail naar {email} als er iets niet klopt.",
       "generic": "Je inschrijving is niet verstuurd door een technisch probleem. Probeer het opnieuw of mail naar {email}."
     }
   },

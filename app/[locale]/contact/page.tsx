@@ -44,7 +44,7 @@ export default async function ContactPage({ params }: Props) {
             <div>
               <h2 className="type-h2 text-inkt text-balance">{t('formHeading')}</h2>
               <div className="mt-6">
-                <ContactForm />
+                <ContactForm contactEmail={settings.email} />
               </div>
             </div>
 

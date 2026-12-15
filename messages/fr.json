@@ -240,6 +240,7 @@
       "closed": "Les inscriptions pour cette date sont clôturées.",
       "vat": "Indique un numéro d’entreprise valide, par exemple BE0123456789.",
       "amount": "Indique un montant en euros, par exemple 150.",
+      "duplicate": "Ton inscription à cette activité existe déjà (référence {reference}). Regarde dans ta boîte mail pour la confirmation, ou écris-nous à {email} si quelque chose ne va pas.",
       "generic": "Ton inscription n’a pas pu être envoyée à cause d’un problème technique. Réessaie ou écris-nous à {email}."
     }
   },

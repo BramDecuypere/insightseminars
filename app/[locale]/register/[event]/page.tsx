@@ -22,7 +22,7 @@ import {
 import type { Locale } from '@/lib/content/types'
 import { formatDateRange } from '@/lib/domain/dates'
 import { registrationState } from '@/lib/domain/events'
-import { resolveFlow } from '@/lib/registration/flow'
+import { bankTransferOffered, resolveFlow } from '@/lib/registration/flow'
 import { paymentMode } from '@/lib/env'
 
 type Props = { params: Promise<{ locale: string; event: string }> }
@@ -103,7 +103,7 @@ export default async function RegisterPage({ params }: Props) {
             </div>
           ) : null}
           <div>
-            <InfoSessionForm eventSlug={event.slug} />
+            <InfoSessionForm eventSlug={event.slug} contactEmail={settings.email} />
           </div>
         </div>
 
@@ -165,7 +165,7 @@ export default async function RegisterPage({ params }: Props) {
     prerequisiteLabels,
     ageMin: program?.ageMin,
     ageMax: program?.ageMax,
-    allowBankTransfer: settings.allowBankTransfer,
+    allowBankTransfer: bankTransferOffered(settings),
   })
 
   // A gratis infosessie to link to from the intro ("Eerst vragen?").
@@ -187,7 +187,12 @@ export default async function RegisterPage({ params }: Props) {
         </Link>
       )}
       <div className="mt-10">
-        <RegistrationForm flow={flow} summary={summary} paymentMode={paymentMode} />
+        <RegistrationForm
+          flow={flow}
+          summary={summary}
+          paymentMode={paymentMode}
+          contactEmail={settings.email}
+        />
       </div>
     </div>
   )

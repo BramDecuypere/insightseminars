@@ -13,7 +13,14 @@ import { submitInfoSession } from '@/app/[locale]/register/actions'
 const REFERRALS = ['friends', 'social', 'insight', 'flyer', 'other'] as const
 
 /** Single-step info-session / workshop signup (brief §7.3). */
-export function InfoSessionForm({ eventSlug }: { eventSlug: string }) {
+export function InfoSessionForm({
+  eventSlug,
+  contactEmail,
+}: {
+  eventSlug: string
+  /** Studio → Instellingen → e-mail, named in error messages. */
+  contactEmail: string
+}) {
   const t = useTranslations('form.fields')
   const te = useTranslations('form.errors')
   const tc = useTranslations('common')
@@ -56,7 +63,7 @@ export function InfoSessionForm({ eventSlug }: { eventSlug: string }) {
       window.location.assign(res.redirect)
       return
     }
-    setBanner(te('generic', { email: 'info@insightseminars.be' }))
+    setBanner(te('generic', { email: contactEmail }))
   }
 
   const label = 'block text-base font-semibold text-inkt'

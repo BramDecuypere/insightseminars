@@ -10,6 +10,8 @@ export type SubmitResult =
   | { ok: true; redirect: string }
   | { ok: false; error: 'priceExpired'; options: FlowOption[] }
   | { ok: false; error: 'full' | 'closed' | 'generic' }
+  /** The same person is already registered for this event. */
+  | { ok: false; error: 'duplicate'; reference: string }
   | { ok: false; fieldErrors: Record<string, string> }
 
 /** Confirmation states rendered by the confirmation page (§7.1). */
