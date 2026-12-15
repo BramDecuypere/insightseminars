@@ -71,8 +71,9 @@ function toBlocks(rt: LocaleRichText | undefined) {
       markDefs: [],
       children: [{ _type: 'span', _key: key(), text, marks: [] }],
     }))
-  const out: { nl: unknown[]; en?: unknown[] } = { nl: paras(rt.nl) }
+  const out: { nl: unknown[]; en?: unknown[]; fr?: unknown[] } = { nl: paras(rt.nl) }
   if (rt.en?.length) out.en = paras(rt.en)
+  if (rt.fr?.length) out.fr = paras(rt.fr)
   return out
 }
 

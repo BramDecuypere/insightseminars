@@ -29,8 +29,10 @@ import { localized } from '@/lib/localized'
  */
 const PLACEHOLDER_MARKER = '[TE BEVESTIGEN]'
 
+const UNCONFIRMED_MARKERS = [PLACEHOLDER_MARKER, 'TE BEVESTIGEN', 'TO CONFIRM', 'À CONFIRMER']
+
 function isPlaceholder(value: string): boolean {
-  return value.includes(PLACEHOLDER_MARKER)
+  return UNCONFIRMED_MARKERS.some((marker) => value.includes(marker))
 }
 
 /** Resolve a localized field, always falling back to Dutch (§5.1). */
