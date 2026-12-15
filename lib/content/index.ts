@@ -13,7 +13,7 @@ import type {
 import { localized } from '@/lib/localized'
 
 /**
- * Content getters (brief Prompt 1 §5, §8.1). Pages may only read content
+ * Content getters (brief §5, §8.1). Pages may only read content
  * through these. They serve Sanity when NEXT_PUBLIC_SANITY_PROJECT_ID is set
  * and fall back to the mock seed otherwise, so the v0 preview works before
  * Sanity is connected. Signatures never change, so pages don't care which.

@@ -18,6 +18,7 @@
     "migrate:testimonial-programs": "tsx scripts/migrate-testimonial-programs.ts",
     "migrate:fr": "tsx scripts/migrate-fr.ts",
     "migrate:legal": "tsx scripts/migrate-legal.ts",
+    "migrate:en": "tsx scripts/migrate-fr.ts --locale=en",
     "typegen": "sanity schema extract --enforce-required-fields && sanity typegen generate"
   },
   "dependencies": {

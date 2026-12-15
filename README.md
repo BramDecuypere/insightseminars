@@ -93,7 +93,8 @@ production should set all that apply. See brief §8.6.
 
 | Variable | Purpose | Example |
 |---|---|---|
-| `BREVO_API_KEY` | Brevo API key | |
+| `BREVO_API_KEY_INSIGHT_SEMINARS` | Brevo API key (Insight Seminars account; wins over `BREVO_API_KEY`) | |
+| `BREVO_API_KEY` | Fallback Brevo API key | |
 | `EMAIL_FROM` | Sender | `Insight Seminars België <info@insightseminars.be>` |
 | `NOTIFY_EMAIL` | Internal notifications (contact form, registrations) | `info@insightseminars.be` |
 | `BREVO_LIST_ID_NL` / `BREVO_LIST_ID_EN` | Newsletter lists | `3` / `4` |

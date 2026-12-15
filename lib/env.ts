@@ -38,27 +38,42 @@ const schema = z.object({
   INVOICE_EMAIL: z.string().default('info@insightseminars.be'),
 })
 
-const parsed = schema.safeParse(process.env)
+// The Brevo key for the Insight Seminars account is stored under its own name
+// in Vercel (sensitive variables can't be renamed there). Prefer it over the
+// generic BREVO_API_KEY so the old account's key is never used by accident.
+const parsed = schema.safeParse({
+  ...process.env,
+  BREVO_API_KEY: process.env.BREVO_API_KEY_INSIGHT_SEMINARS || process.env.BREVO_API_KEY,
+})
 
 if (!parsed.success) {
   // Only the defaulted/public vars can fail here; surface it loudly but do not
   // hard-crash the dev server.
-  console.error('[v0] Invalid environment configuration:', parsed.error.flatten().fieldErrors)
+  console.error('[env] Invalid environment configuration:', parsed.error.flatten().fieldErrors)
 }
 
 export const env = (parsed.success ? parsed.data : schema.parse({})) as z.infer<typeof schema>
 
 export const isProd = process.env.NODE_ENV === 'production'
+
+/**
+ * True only on the live production deployment. Vercel preview deployments also
+ * run with NODE_ENV=production but usually lack the integration keys, so they
+ * keep the logging stubs; production must never silently fall back to them.
+ */
+export const isLiveProduction = process.env.VERCEL_ENV === 'production'
 export const paymentMode = env.PAYMENT_MODE
 
 /** True when every listed key is set; otherwise logs once which keys are missing. */
 export function hasKeys(keys: (keyof typeof env)[], integration: string): boolean {
   const missing = keys.filter((k) => !env[k])
   if (missing.length > 0) {
-    console.warn(
-      `[v0] ${integration} is not configured (missing ${missing.join(', ')}); ` +
-        'falling back to logging instead of a live call.',
-    )
+    const message =
+      `[env] ${integration} is not configured (missing ${missing.join(', ')}); ` +
+      'falling back to logging instead of a live call.'
+    // On the live site a missing key is an incident, not a dev convenience.
+    if (isLiveProduction) console.error(message)
+    else console.warn(message)
     return false
   }
   return true

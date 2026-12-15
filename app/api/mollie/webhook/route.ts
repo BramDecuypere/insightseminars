@@ -107,6 +107,18 @@ export async function POST(req: Request) {
         })
         return ok()
       }
+      // Send first, stamp after: `bevestiging_verstuurd_op` may only be set once
+      // the confirmation really went out. If Brevo refuses it, answer 500 so
+      // Mollie retries the webhook and we try again.
+      const ctx = await buildRowEmailContext(row)
+      const confirmed = await sendRegistrantEmail(
+        tpl.registrationConfirmed({ ...ctx.emailBase, amount: ctx.emailBase.paid }, ctx.locale),
+        ctx.recipient,
+      )
+      if (!confirmed) {
+        console.error(`[mollie webhook] confirmation for ${registrationId} not sent; asking Mollie to retry`)
+        return NextResponse.json({ ok: false }, { status: 500 })
+      }
       await updateRegistration(registrationId, {
         status: 'betaald',
         betaald_eur: paidSum,
@@ -115,11 +127,6 @@ export async function POST(req: Request) {
         betaald_op: stamp,
         bevestiging_verstuurd_op: stamp,
       })
-      const ctx = await buildRowEmailContext(row)
-      await sendRegistrantEmail(
-        tpl.registrationConfirmed({ ...ctx.emailBase, amount: ctx.emailBase.paid }, ctx.locale),
-        ctx.recipient,
-      )
       await sendInternalEmail(
         tpl.internalRegistration({
           event: ctx.eventTitle,
@@ -136,7 +143,24 @@ export async function POST(req: Request) {
     }
 
     // A balance remains → the deposit is in. Send "voorschot ontvangen" once.
+    // The status flip to `voorschot_betaald` is what marks this email as sent,
+    // so only write it once Brevo accepted the email; otherwise let Mollie retry.
     const wasDeposit = currentStatus === 'voorschot_betaald'
+    if (!wasDeposit) {
+      const ctx = await buildRowEmailContext({
+        ...row,
+        betaald_eur: paidSum,
+        openstaand_eur: outstanding,
+      })
+      const delivered = await sendRegistrantEmail(
+        tpl.depositReceived(ctx.emailBase, ctx.locale),
+        ctx.recipient,
+      )
+      if (!delivered) {
+        console.error(`[mollie webhook] deposit email for ${registrationId} not sent; asking Mollie to retry`)
+        return NextResponse.json({ ok: false }, { status: 500 })
+      }
+    }
     await updateRegistration(registrationId, {
       status: 'voorschot_betaald',
       betaald_eur: paidSum,
@@ -144,14 +168,6 @@ export async function POST(req: Request) {
       mollie_ids: mollieIds,
       betaald_op: stamp,
     })
-    if (!wasDeposit) {
-      const ctx = await buildRowEmailContext({
-        ...row,
-        betaald_eur: paidSum,
-        openstaand_eur: outstanding,
-      })
-      await sendRegistrantEmail(tpl.depositReceived(ctx.emailBase, ctx.locale), ctx.recipient)
-    }
     return ok()
   } catch (err) {
     console.error('[mollie webhook] error:', err)

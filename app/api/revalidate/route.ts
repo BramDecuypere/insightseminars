@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ revalidated: true, tag: `sanity:${body._type}`, now: Date.now() })
   } catch (err) {
-    console.error('[v0] revalidate webhook error:', err)
+    console.error('[revalidate] webhook error:', err)
     return new NextResponse('Error revalidating', { status: 500 })
   }
 }

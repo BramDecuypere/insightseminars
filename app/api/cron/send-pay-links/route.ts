@@ -9,8 +9,10 @@ import { formatBrusselsTimestamp } from '@/lib/domain/dates'
 /**
  * Daily Vercel Cron (brief §7.1): email the personal pay link to every row
  * whose `stuur_betaallink` box is ticked, then clear the box and stamp
- * `betaallink_verstuurd_op`. Protected by CRON_SECRET (Vercel sends it as a
- * Bearer token).
+ * `betaallink_verstuurd_op`. The box is only cleared when Brevo accepted the
+ * email, so a failed send is retried on the next run. One failing row never
+ * stops the others; failures are reported in the response and the log.
+ * Protected by CRON_SECRET (Vercel sends it as a Bearer token).
  */
 
 export const runtime = 'nodejs'
@@ -34,19 +36,35 @@ export async function GET(req: Request) {
     const pending = rows.filter((r) => isTicked(r.values.stuur_betaallink) && r.values.betaallink)
 
     let sent = 0
+    const failed: string[] = []
     for (const { values } of pending) {
       const id = String(values.registratie_id ?? '')
       if (!id) continue
-      const ctx = await buildRowEmailContext(values)
-      await sendRegistrantEmail(tpl.payLink(ctx.emailBase, ctx.locale), ctx.recipient)
-      await updateRegistration(id, {
-        stuur_betaallink: false,
-        betaallink_verstuurd_op: formatBrusselsTimestamp(new Date()),
-      })
-      sent += 1
+      try {
+        const ctx = await buildRowEmailContext(values)
+        const delivered = await sendRegistrantEmail(
+          tpl.payLink(ctx.emailBase, ctx.locale),
+          ctx.recipient,
+        )
+        if (!delivered) {
+          failed.push(id)
+          continue
+        }
+        await updateRegistration(id, {
+          stuur_betaallink: false,
+          betaallink_verstuurd_op: formatBrusselsTimestamp(new Date()),
+        })
+        sent += 1
+      } catch (err) {
+        console.error(`[cron send-pay-links] row ${id} failed:`, err)
+        failed.push(id)
+      }
     }
 
-    return NextResponse.json({ ok: true, sent })
+    if (failed.length > 0) {
+      console.error(`[cron send-pay-links] ${failed.length} pay link(s) not sent: ${failed.join(', ')}`)
+    }
+    return NextResponse.json({ ok: failed.length === 0, sent, failed })
   } catch (err) {
     console.error('[cron send-pay-links] error:', err)
     return NextResponse.json({ ok: false }, { status: 500 })

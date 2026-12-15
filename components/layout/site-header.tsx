@@ -12,8 +12,8 @@ import { MobileNav } from './mobile-nav'
 import { SpectrumStrip } from './spectrum-strip'
 
 /**
- * Header on papier (brief §4, §9.1): logo left, short nav, NL/EN text
- * switch and a "Gratis infosessie" button. Spectrum strip sits directly
+ * Header on papier (brief §4, §9.1): logo left, short nav, a language
+ * dropdown and a "Gratis infosessie" button. Spectrum strip sits directly
  * beneath. The border only settles in once scrolled (HeaderFrame), a quiet
  * cue that the page moved.
  */
