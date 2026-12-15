@@ -131,7 +131,7 @@ export default async function HomePage({ params }: Props) {
           <p className="mt-10 text-lg text-papier/85">
             {pick(home.path.teenLine, l)}{' '}
             <Link href="/teens" className="font-semibold underline underline-offset-4 hover:decoration-2">
-              {pick({ nl: 'Naar de pagina voor tieners en ouders', en: 'Go to the page for teens and parents', fr: 'Vers la page pour les adolescents et les parents' }, l)}
+              {pick({ nl: 'Naar de pagina voor tieners en ouders', en: 'Go to the page for teens and parents', fr: 'Vers la page pour les ados et les parents' }, l)}
             </Link>
           </p>
         </Reveal>

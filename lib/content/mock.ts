@@ -157,7 +157,7 @@ const teenGallery = [
   {
     src: '/images/gallery/teens-2.png',
     alt: { nl: 'Jongeren die lachen tijdens een pauze buiten', en: 'Teenagers laughing during an outdoor break', fr: 'Jeunes qui rient pendant une pause à l’extérieur' },
-    caption: { nl: 'Nieuwe vrienden, ook tijdens de pauzes', en: 'New friends, during breaks too', fr: 'De nouveaux amis, aussi pendant les pauses' },
+    caption: { nl: 'Nieuwe vrienden, ook tijdens de pauzes', en: 'New friends, during breaks too', fr: 'De nouvelles amitiés, même pendant les pauses' },
   },
 ]
 
@@ -570,7 +570,7 @@ export const faqs: Faq[] = [
   { _id: 'faq-13', category: 'betalen', order: 13, question: { nl: 'Wat kost een seminar?', en: 'What does a seminar cost?', fr: 'Combien coûte un séminaire ?' }, answer: { nl: ['De prijs staat bij elke datum in de agenda. Wie vroeg inschrijft, betaalt vaak een lagere vroegboekprijs. Volgde je het seminar al eerder? Dan kan je het opnieuw volgen aan een verlaagd herhaaltarief (audit).'], fr: ['Le prix est indiqué pour chaque date dans l’agenda. Si tu t’inscris tôt, tu paies souvent un tarif early bird plus avantageux. Tu as déjà suivi le séminaire ? Tu peux alors le refaire au tarif audit, qui est réduit.'] } },
   { _id: 'faq-14', category: 'betalen', order: 14, question: { nl: 'Hoe kan ik betalen?', en: 'How can I pay?', fr: 'Comment puis-je payer ?' }, answer: { nl: ['Je betaalt online met Bancontact, iDEAL of kaart. Je kan ook overschrijven; je krijgt dan een gestructureerde mededeling. Je inschrijving is definitief zodra je betaling binnen is.'], fr: ['Tu paies en ligne par Bancontact, iDEAL ou carte. Tu peux aussi payer par virement ; tu reçois alors une communication structurée. Ton inscription est définitive dès réception de ton paiement.'] } },
   { _id: 'faq-15', category: 'betalen', order: 15, question: { nl: 'Kan ik een voorschot betalen?', en: 'Can I pay a deposit?', fr: 'Puis-je payer un acompte ?' }, answer: { nl: ['Bij sommige seminars kan je eerst een voorschot betalen en de rest later, via de persoonlijke betaallink in je e-mail.'], fr: ['Pour certains séminaires, tu peux d’abord payer un acompte et le solde plus tard, via le lien de paiement personnel dans ton e-mail.'] } },
-  { _id: 'faq-16', category: 'betalen', order: 16, question: { nl: 'Ik betaalde al een voorschot of word gesponsord. Hoe gaat dat?', en: 'I already paid a deposit or am sponsored. How does that work?', fr: 'J’ai déjà payé un acompte ou j’ai un parrainage. Comment ça se passe ?' }, answer: { nl: ['Vink het aan bij je inschrijving en vul het bedrag in. Wij controleren het en sturen je daarna een betaallink voor het resterende bedrag.'], fr: ['Coche la case correspondante lors de ton inscription et indique le montant. Nous vérifions, puis nous t’envoyons un lien de paiement pour le solde.'] } },
+  { _id: 'faq-16', category: 'betalen', order: 16, question: { nl: 'Ik betaalde al een voorschot of word gesponsord. Hoe gaat dat?', en: 'I already paid a deposit or am sponsored. How does that work?', fr: 'J’ai déjà payé un acompte ou je bénéficie d’un sponsoring. Comment ça se passe ?' }, answer: { nl: ['Vink het aan bij je inschrijving en vul het bedrag in. Wij controleren het en sturen je daarna een betaallink voor het resterende bedrag.'], fr: ['Coche la case correspondante lors de ton inscription et indique le montant. Nous vérifions, puis nous t’envoyons un lien de paiement pour le solde.'] } },
   { _id: 'faq-17', category: 'betalen', order: 17, question: { nl: 'Kan ik een factuur krijgen?', en: 'Can I get an invoice?', fr: 'Puis-je recevoir une facture ?' }, answer: { nl: ['Ja. Duid bij je inschrijving aan dat je een factuur nodig hebt en vul de gegevens van je bedrijf of organisatie in, en laat ons weten of je met Peppol werkt.'], fr: ['Oui. Indique lors de ton inscription que tu as besoin d’une facture, remplis les coordonnées de ton entreprise ou de ton organisation, et dis-nous si tu travailles avec Peppol.'] } },
   { _id: 'faq-18', category: 'betalen', order: 18, question: { nl: 'Wat als ik niet kan komen?', en: 'What if I cannot attend?', fr: 'Et si je ne peux pas venir ?' }, answer: { nl: ['Laat het ons zo snel mogelijk weten via info@insightseminars.be. Wat er met je betaling gebeurt, lees je in onze algemene voorwaarden.'], fr: ['Préviens-nous le plus vite possible à l’adresse info@insightseminars.be. Tu trouveras dans nos conditions générales ce qu’il advient de ton paiement.'] } },
   { _id: 'faq-19', category: 'tieners', order: 19, question: { nl: 'Hoe schrijf ik mijn tiener in?', en: 'How do I register my teenager?', fr: 'Comment inscrire mon ado ?' }, answer: { nl: ['Een ouder of voogd vult het inschrijvingsformulier in. Is je tiener jonger dan 18? Dan geef je in de laatste stap toestemming: je ondertekent online of je uploadt een ondertekend formulier.'], fr: ['Un parent ou tuteur remplit le formulaire d’inscription. Ton ado a moins de 18 ans ? Tu donnes alors ton autorisation à la dernière étape : tu signes en ligne ou tu envoies un formulaire signé.'] } },
@@ -655,7 +655,7 @@ export const homePage: HomePage = {
       { nl: 'Meer vrijheid in hoe je reageert', en: 'More freedom in how you respond', fr: 'Plus de liberté dans ta façon de réagir' },
     ],
   },
-  testimonialsHeading: { nl: 'Wat deelnemers zeggen', en: 'What participants say', fr: 'Ce que disent les participants' },
+  testimonialsHeading: { nl: 'Wat deelnemers zeggen', en: 'What participants say', fr: 'Ce qu’en disent les participants' },
   testimonials: [],
   // No clip is uploaded yet (§17). The "Wat is Insight?" section falls back to a
   // still poster; no play button is shown until a real clip exists.
@@ -705,7 +705,7 @@ export const aboutPage: AboutPage = {
     items: [
       { nl: 'Beter zien wat er echt in je speelt', en: 'Seeing more clearly what is really going on in you', fr: 'Mieux voir ce qui se joue vraiment en toi' },
       { nl: 'Inzicht in patronen die steeds terugkomen', en: 'Insight into patterns that keep returning', fr: 'Comprendre les schémas qui reviennent sans cesse' },
-      { nl: 'Duidelijker voelen wat je wel en niet wil', en: 'Feeling more clearly what you do and do not want', fr: 'Sentir plus clairement ce que tu veux et ne veux pas' },
+      { nl: 'Duidelijker voelen wat je wel en niet wil', en: 'Feeling more clearly what you do and do not want', fr: 'Sentir plus clairement ce que tu veux et ce que tu ne veux pas' },
       { nl: 'Je grenzen herkennen en uitspreken', en: 'Recognising and voicing your boundaries', fr: 'Reconnaître et exprimer tes limites' },
       { nl: 'Meer verbinding met jezelf en anderen', en: 'More connection with yourself and others', fr: 'Plus de lien avec toi-même et avec les autres' },
       { nl: 'Meer vrijheid in hoe je reageert', en: 'More freedom in how you respond', fr: 'Plus de liberté dans ta façon de réagir' },
@@ -722,9 +722,9 @@ export const aboutPage: AboutPage = {
     ],
   },
   teamIntro: { nl: 'Ons team bestaat uit vrijwilligers die zelf ervaren hebben wat Insight in beweging kan zetten.', en: 'Our team consists of volunteers who have themselves experienced what Insight can set in motion.', fr: 'Notre équipe est composée de bénévoles qui ont eux-mêmes vécu ce qu’Insight peut mettre en mouvement.' },
-  testimonialsHeading: { nl: 'Wat deelnemers zeggen', en: 'What participants say', fr: 'Ce que disent les participants' },
+  testimonialsHeading: { nl: 'Wat deelnemers zeggen', en: 'What participants say', fr: 'Ce qu’en disent les participants' },
   testimonials: [],
-  facilitatorsIntro: { nl: 'De seminars worden geleid door ervaren Insight-facilitators.', en: 'The seminars are led by experienced Insight facilitators.', fr: 'Les séminaires sont animés par des animateurs Insight expérimentés.' },
+  facilitatorsIntro: { nl: 'De seminars worden geleid door ervaren Insight-facilitators.', en: 'The seminars are led by experienced Insight facilitators.', fr: 'Les séminaires sont animés par des animateurs et animatrices Insight expérimentés.' },
   support: { heading: { nl: 'Steun Insight', en: 'Support Insight', fr: 'Soutenir Insight' }, body: { nl: 'Insight Seminars België werkt zonder winstoogmerk. Met een gift help je om seminars in België mogelijk te maken. Je kan een bedrag overschrijven naar {iban} op naam van {accountHolder}, met als mededeling "gift". Dank je wel!', en: 'Insight Seminars België is a non-profit. With a gift you help make seminars in Belgium possible. You can transfer an amount to {iban} in the name of {accountHolder}, with "gift" as the reference. Thank you!', fr: 'Insight Seminars België est une organisation sans but lucratif. Par un don, tu aides à rendre possibles les séminaires en Belgique. Tu peux virer un montant sur le compte {iban} au nom de {accountHolder}, avec la communication « don ». Merci beaucoup !' } },
   closing: { heading: { nl: 'Klaar om te beginnen?', en: 'Ready to begin?', fr: 'On commence ?' } },
   gallery: [
@@ -771,10 +771,10 @@ export const teensPage: TeensPage = {
     lead: { nl: 'Je tiener kiest voor een intensieve ervaring. We vertellen je graag precies wat er gebeurt.', en: 'Your teenager is choosing an intensive experience. We are happy to tell you exactly what happens.', fr: 'Ton ado choisit une expérience intensive. Nous t’expliquons volontiers en détail ce qui s’y passe.' },
     blocks: [
       { title: { nl: 'Wat gebeurt er?', en: 'What happens?', fr: 'Que se passe-t-il ?' }, text: { nl: 'Oefeningen, gesprekken in kleine groepen en momenten van reflectie, aangepast aan de leeftijd.', en: 'Exercises, small-group conversations and moments of reflection, adapted to their age.', fr: 'Des exercices, des échanges en petits groupes et des moments de réflexion, adaptés à l’âge.' } },
-      { title: { nl: 'Wie begeleidt?', en: 'Who supervises?', fr: 'Qui accompagne ?' }, text: { nl: 'Een ervaren facilitator en een team van volwassen vrijwilligers.', en: 'An experienced facilitator and a team of adult volunteers.', fr: 'Un animateur expérimenté et une équipe de bénévoles adultes.' } },
+      { title: { nl: 'Wie begeleidt?', en: 'Who supervises?', fr: 'Qui accompagne ?' }, text: { nl: 'Een ervaren facilitator en een team van volwassen vrijwilligers.', en: 'An experienced facilitator and a team of adult volunteers.', fr: 'Un animateur ou une animatrice d’expérience et une équipe de bénévoles adultes.' } },
       { title: { nl: 'Overnachting', en: 'Overnight stay', fr: 'Nuitée' }, text: { nl: 'Per seminar is er een formule met of zonder overnachting.', en: 'Each seminar offers an option with or without an overnight stay.', fr: 'Selon le séminaire, il existe une formule avec ou sans nuitée.' } },
       { title: { nl: 'Kosten', en: 'Costs', fr: 'Coût' }, text: { nl: 'De prijs staat bij elke datum. Vraag gerust naar de mogelijkheden als de kostprijs een drempel is.', en: 'The price is listed with each date. Do ask about the options if the cost is a barrier.', fr: 'Le prix figure à chaque date. N’hésite pas à nous parler des possibilités si le coût est un frein.' } },
-      { title: { nl: 'Inschrijven', en: 'Registering', fr: 'S’inscrire' }, text: { nl: 'Je vult het formulier in en geeft online toestemming, of je uploadt een ondertekend formulier.', en: 'You fill in the form and give consent online, or you upload a signed form.', fr: 'Tu remplis le formulaire et tu donnes ton accord en ligne, ou tu télécharges un formulaire signé.' } },
+      { title: { nl: 'Inschrijven', en: 'Registering', fr: 'S’inscrire' }, text: { nl: 'Je vult het formulier in en geeft online toestemming, of je uploadt een ondertekend formulier.', en: 'You fill in the form and give consent online, or you upload a signed form.', fr: 'Tu remplis le formulaire et tu donnes ton accord en ligne, ou tu envoies un formulaire signé.' } },
     ],
   },
   gallery: [
@@ -786,7 +786,7 @@ export const teensPage: TeensPage = {
     {
       src: '/images/gallery/teens-2.png',
       alt: { nl: 'Jongeren die lachen tijdens een pauze buiten', en: 'Teenagers laughing during an outdoor break', fr: 'Jeunes qui rient pendant une pause à l’extérieur' },
-      caption: { nl: 'Nieuwe vrienden, ook tijdens de pauzes', en: 'New friends, during breaks too', fr: 'De nouveaux amis, aussi pendant les pauses' },
+      caption: { nl: 'Nieuwe vrienden, ook tijdens de pauzes', en: 'New friends, during breaks too', fr: 'De nouvelles amitiés, même pendant les pauses' },
     },
   ],
   seo: {

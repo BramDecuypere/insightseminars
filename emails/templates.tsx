@@ -72,7 +72,7 @@ function eventDetailRows(data: RegistrationEmailData, locale: EmailLocale) {
     })
   }
   if (data.facilitators)
-    rows.push({ label: t('Facilitator', 'Facilitator', 'Animateur', locale), value: data.facilitators })
+    rows.push({ label: t('Facilitator', 'Facilitator', 'Animation', locale), value: data.facilitators })
   if (data.language) rows.push({ label: t('Taal', 'Language', 'Langue', locale), value: data.language })
   if (data.amount) rows.push({ label: t('Betaald', 'Paid', 'Payé', locale), value: data.amount })
   rows.push({ label: t('Referentie', 'Reference', 'Référence', locale), value: data.registrationId })
@@ -248,7 +248,7 @@ export function paymentCheck(data: RegistrationEmailData, locale: EmailLocale): 
           {t(
             `Bedankt voor je inschrijving voor ${data.event} (${data.dates}). Je gaf aan dat je al een voorschot betaalde of gesponsord wordt. We controleren dat en sturen je daarna een betaallink voor het resterende bedrag. Je hoeft nu niets te doen.`,
             `Thanks for registering for ${data.event} (${data.dates}). You indicated that you already paid a deposit or are being sponsored. We will check this and then send you a payment link for the remaining amount. You do not need to do anything now.`,
-            `Merci pour ton inscription à ${data.event} (${data.dates}). Tu as indiqué avoir déjà payé un acompte ou être parrainé·e. Nous allons le vérifier, puis nous t’enverrons un lien de paiement pour le solde. Tu n’as rien à faire pour l’instant.`,
+            `Merci pour ton inscription à ${data.event} (${data.dates}). Tu as indiqué avoir déjà payé un acompte ou bénéficier d’un sponsoring. Nous allons le vérifier, puis nous t’enverrons un lien de paiement pour le solde. Tu n’as rien à faire pour l’instant.`,
             locale,
           )}
         </Paragraph>
