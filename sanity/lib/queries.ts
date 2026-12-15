@@ -137,6 +137,7 @@ export const communityPageQuery = defineQuery(`*[_type == "communityPage"][0]{
   hero{ title, lead },
   image,
   belgium{ heading, body, photos, "testimonials": testimonials[@->consentConfirmed == true]-> ${TESTIMONIAL} },
+  volunteers{ heading, body, roles[]{ title, text }, ctaLabel },
   international{ heading, body, calendarCta, photos, "testimonials": testimonials[@->consentConfirmed == true]-> ${TESTIMONIAL} },
   internationalLinks[]{ label, url, continent, highlight },
   seo
