@@ -13,6 +13,7 @@
 import { createClient } from 'next-sanity'
 
 import * as mock from '../lib/content/mock'
+import { markupToBlock } from '../lib/content/legal-markup'
 import type {
   AboutPage,
   CommunityPage,
@@ -374,7 +375,12 @@ async function run() {
         _type: 'legalPage',
         kind: l.kind,
         title: l.title,
-        body: toBlocks(l.body),
+        // Legal pages carry headings/bullets and French, see lib/content/legal-markup.ts.
+        body: {
+          nl: l.body.nl.map((p) => markupToBlock(p, key)),
+          ...(l.body.en?.length ? { en: l.body.en.map((p) => markupToBlock(p, key)) } : {}),
+          ...(l.body.fr?.length ? { fr: l.body.fr.map((p) => markupToBlock(p, key)) } : {}),
+        },
         version: l.version,
         updatedAt: l.updatedAt,
       }),

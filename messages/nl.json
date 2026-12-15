@@ -425,6 +425,7 @@
   },
   "legal": {
     "placeholder": "Deze tekst wordt binnenkort gepubliceerd.",
-    "safeguardingPlaceholder": "Dit beleid wordt binnenkort gepubliceerd."
+    "safeguardingPlaceholder": "Dit beleid wordt binnenkort gepubliceerd.",
+    "missing": "nog in te vullen"
   }
 }

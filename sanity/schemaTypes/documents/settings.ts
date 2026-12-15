@@ -46,6 +46,15 @@ export const siteSettings = defineType({
     defineField({ name: 'registeredOffice', title: 'Maatschappelijke zetel', type: 'string', group: 'org' }),
     defineField({ name: 'enterpriseNumber', title: 'Ondernemingsnummer (KBO)', type: 'string', group: 'org' }),
     defineField({ name: 'rprCourt', title: 'RPR + rechtbank', type: 'string', group: 'org' }),
+    defineField({
+      name: 'safeguardingName',
+      title: 'Vertrouwenspersoon: naam',
+      description: 'Aanspreekpunt voor veiligheid en integriteit. Verschijnt op de pagina Veiligheid en gedragscode.',
+      type: 'string',
+      group: 'org',
+    }),
+    defineField({ name: 'safeguardingEmail', title: 'Vertrouwenspersoon: e-mail', type: 'string', group: 'org' }),
+    defineField({ name: 'safeguardingPhone', title: 'Vertrouwenspersoon: telefoon', type: 'string', group: 'org' }),
 
     defineField({ name: 'email', title: 'E-mail', type: 'string', group: 'contact', validation: (r) => r.required() }),
     defineField({ name: 'phone', title: 'Telefoon', type: 'string', group: 'contact' }),

@@ -79,6 +79,7 @@ const SITUATIONS = /* groq */ `situations[]{
 
 export const settingsQuery = defineQuery(`*[_type == "siteSettings"][0]{
   orgName, legalName, legalForm, registeredOffice, enterpriseNumber, rprCourt,
+  safeguardingName, safeguardingEmail, safeguardingPhone,
   email, phone, iban, bic, accountHolder, allowBankTransfer, invoiceEmail, transferDueDays,
   consentText, consentVersion,
   socials, internationalLinks, internationalCalendarUrl,
