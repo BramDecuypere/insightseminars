@@ -91,6 +91,9 @@ export async function readRegistrationStatus(ref: string): Promise<RegistrationS
   if (state === 'pending') {
     const live = await liveStateFromMollie(found.values.mollie_ids)
     if (live) state = live
+    // No Mollie payment on record (Mollie was down at registration): nothing
+    // will settle by itself, so stop polling and offer the pay link.
+    else if (String(found.values.mollie_ids ?? '').trim() === '') state = 'open'
   }
 
   return {

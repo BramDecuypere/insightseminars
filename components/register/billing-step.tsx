@@ -8,7 +8,7 @@ import { formatEuro } from '@/lib/format'
 import { CheckboxField, RadioField, TextField, useFlow } from './fields'
 
 /** Step "Betaling en facturatie" (brief §6.12–6.13, §7.1). */
-export function BillingStep() {
+export function BillingStep({ paymentMode }: { paymentMode: 'mollie' | 'bank_transfer' }) {
   const t = useTranslations('form.payment')
   const ti = useTranslations('form.invoice')
   const tf = useTranslations('form.fields')
@@ -50,6 +50,19 @@ export function BillingStep() {
             : []),
         ]}
       />
+
+      {/* Online (Mollie) or bank transfer, when Studio allows transfers (§7.1).
+          With PAYMENT_MODE=bank_transfer everyone transfers, so no choice. */}
+      {paymentMode === 'mollie' && flow.allowBankTransfer && !amounts.declaredCredit && (
+        <RadioField
+          name="paymentMethod"
+          label={t('title')}
+          options={[
+            { value: 'online', label: t('online') },
+            { value: 'transfer', label: t('transfer') },
+          ]}
+        />
+      )}
 
       <div className="space-y-4">
         <RadioField name="earlierDeposit" label={t('earlierDeposit')} options={yesNo} />

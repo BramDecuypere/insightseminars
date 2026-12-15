@@ -30,11 +30,12 @@ Deelnemers krijgen de mail in de taal waarin ze zich inschreven (Nederlands of E
 | Situatie | Mail naar de deelnemer | Mail naar Insight |
 |---|---|---|
 | Gratis activiteit | "Je plaats voor … is bevestigd" | "Nieuwe inschrijving: …" |
-| Betalen met overschrijving | "Nog één stap voor je inschrijving" — met rekeningnummer, gestructureerde mededeling en uiterste betaaldatum | "Nieuwe inschrijving: …" |
+| Betalen met overschrijving (gekozen in het formulier, of als online betalen uit staat) | "Nog één stap voor je inschrijving" — met rekeningnummer, gestructureerde mededeling en uiterste betaaldatum | "Nieuwe inschrijving: …" |
 | Activiteit met "later betalen" | "Je inschrijving is ontvangen" — met persoonlijke betaallink (en overschrijvingsgegevens als die toegelaten zijn) | "Nieuwe inschrijving: …" |
 | Deelnemer geeft een eerder voorschot of sponsoring op | "We hebben je inschrijving ontvangen" — Insight controleert eerst het bedrag | "Nieuwe inschrijving: …" (status *te controleren*) |
 | Activiteit is volzet | "Je staat op de wachtlijst" | "Nieuwe inschrijving: …" (status *wachtlijst*) |
 | Online betalen (Mollie) | Nog geen mail: de deelnemer gaat meteen naar de betaalpagina | "Nieuwe inschrijving: …" (status *wacht op betaling*) |
+| Online betalen, maar Mollie geeft een fout | "Je betaallink voor …" — de inschrijving staat wel in de Sheet | "Nieuwe inschrijving: …" (status *wacht op betaling*) |
 | Gratis infosessie of workshop | "Je bent ingeschreven voor …" — met de link naar de online sessie en een agenda-uitnodiging (.ics) | "Nieuwe inschrijving: …" (infosessie) |
 
 **Tieners:** de mail gaat naar de ouder of voogd die het formulier invulde, niet naar de tiener. Het ondertekende toestemmingsformulier (pdf) zit als bijlage bij de mail aan de ouder en bij de interne melding.
@@ -47,14 +48,14 @@ Deelnemers krijgen de mail in de taal waarin ze zich inschreven (Nederlands of E
 |---|---|---|
 | Online betaling (Mollie) volledig betaald | "Je plaats voor … is bevestigd" | "Nieuwe inschrijving: … (betaald)" |
 | Online voorschot betaald, rest staat nog open | "Je voorschot is ontvangen" | — |
-| Insight vinkt in de Sheet **stuur_betaallink** aan | "Je betaallink voor …" — elke ochtend rond 7–8 u verstuurd | — |
+| Online betaling mislukt, afgebroken of verlopen | "Je betaling voor … is niet gelukt" — met de betaallink (en de overschrijvingsgegevens als die er zijn) | — |
+| Insight vinkt in de Sheet **stuur_betaallink** aan (werkt ook bij overschrijvingen) | "Je betaallink voor …" — elke ochtend rond 7–8 u verstuurd | — |
+| Insight zet bij een overschrijving de status op **betaald** | "Je plaats voor … is bevestigd" — de volgende ochtend rond 7–8 u | "Nieuwe inschrijving: … (betaald)" |
 
 Voorbeelden van elke mail (met verzonnen gegevens) zijn beschikbaar als losse HTML-bestanden; vraag ze aan Bram als je ze wil doorlezen.
 
 ## Wat de website (nog) niet automatisch doet
 
-- **Overschrijving ontvangen:** als het geld op de rekening staat, wordt er geen bevestigingsmail verstuurd. Insight past de status in de Sheet aan en laat de deelnemer zelf iets weten.
-- **Online betaling afgebroken:** wie de Mollie-betaalpagina sluit zonder te betalen, krijgt geen mail. De inschrijving staat in de Sheet als *wacht op betaling*; Insight kan de betaallink sturen via **stuur_betaallink**.
 - **Herinneringen** (bv. een paar dagen voor de start) worden niet verstuurd.
 - **Online voorschot:** Insight krijgt hiervan geen aparte melding; het staat wel in de Sheet.
 

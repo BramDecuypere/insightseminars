@@ -96,6 +96,9 @@ const base = z.object({
   peppol: optionalChoice(['ja', 'nee', 'unknown']).default(''),
   peppolId: z.string().optional().default(''),
 
+  // Step: billing. Only read when bank transfer is offered (flow.allowBankTransfer).
+  paymentMethod: z.enum(['online', 'transfer']).optional().default('online'),
+
   // Step: review.
   terms: z.boolean().optional().default(false),
 })

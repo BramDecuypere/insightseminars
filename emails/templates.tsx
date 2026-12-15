@@ -302,6 +302,54 @@ export function payLink(data: RegistrationEmailData, locale: EmailLocale): Email
           )}
         </Paragraph>
         {data.payUrl && <PayButton href={data.payUrl} label={t('Betalen', 'Pay now', 'Payer', locale)} />}
+        {transferNote(data, locale)}
+      </EmailShell>
+    ),
+  }
+}
+
+/** "Prefer a bank transfer?" line, for rows that have a structured reference. */
+function transferNote(data: RegistrationEmailData, locale: EmailLocale) {
+  if (!data.allowBankTransfer || !data.iban || !data.ogm) return null
+  const amount = data.remaining ?? data.amount
+  return (
+    <Paragraph>
+      {t(
+        `Liever overschrijven? Maak ${amount} over naar ${data.iban} met gestructureerde mededeling ${data.ogm}.`,
+        `Prefer a bank transfer? Transfer ${amount} to ${data.iban} with structured reference ${data.ogm}.`,
+        `Tu préfères un virement ? Vire ${amount} sur le compte ${data.iban} avec la communication structurée ${data.ogm}.`,
+        locale,
+      )}
+    </Paragraph>
+  )
+}
+
+/** Mollie payment failed, was canceled or expired: offer the pay link again. */
+export function paymentFailed(data: RegistrationEmailData, locale: EmailLocale): EmailResult {
+  const subject = t(
+    `Je betaling voor ${data.event} is niet gelukt`,
+    `Your payment for ${data.event} did not go through`,
+    `Ton paiement pour ${data.event} n’a pas abouti`,
+    locale,
+  )
+  return {
+    subject,
+    element: (
+      <EmailShell preview={subject} locale={locale}>
+        <EmailHeading>
+          {t('Je betaling is niet gelukt', 'Your payment did not go through', 'Ton paiement n’a pas abouti', locale)}
+        </EmailHeading>
+        <Paragraph>{t(`Dag ${data.firstName},`, `Hi ${data.firstName},`, `Bonjour ${data.firstName},`, locale)}</Paragraph>
+        <Paragraph>
+          {t(
+            `Je inschrijving voor ${data.event} (${data.dates}) is bewaard, maar de online betaling is niet gelukt of werd afgebroken. Je plaats is pas vastgelegd na betaling. Nog te betalen: ${data.remaining}. Je kan opnieuw betalen via deze beveiligde link:`,
+            `Your registration for ${data.event} (${data.dates}) is saved, but the online payment did not go through or was canceled. Your place is only secured once you have paid. Still to pay: ${data.remaining}. You can pay again via this secure link:`,
+            `Ton inscription à ${data.event} (${data.dates}) est enregistrée, mais le paiement en ligne n’a pas abouti ou a été annulé. Ta place n’est réservée qu’après paiement. Reste à payer : ${data.remaining}. Tu peux payer à nouveau via ce lien sécurisé :`,
+            locale,
+          )}
+        </Paragraph>
+        {data.payUrl && <PayButton href={data.payUrl} label={t('Betalen', 'Pay now', 'Payer', locale)} />}
+        {transferNote(data, locale)}
       </EmailShell>
     ),
   }

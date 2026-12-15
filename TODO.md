@@ -54,15 +54,17 @@
 - [ ] Registrations sheet in the team@insightseminars.be Google account: the new sheet is live (`GOOGLE_SHEET_ID` updated and redeployed). Still to do: copy any existing registrations from the old sheet, and make one test registration to check that the row arrives
 - [ ] Review the registration process again, end to end: form → payment (Mollie or bank transfer) → row in the sheet → confirmation and internal emails → pay-link cron
   Found in the first code review (2026-12-15), most urgent first:
-  - [ ] **Pay link says "already paid" when nothing was paid.** On registration `openstaand_eur` is set to 0 when someone picks the full amount, so the pay link shows "al betaald" for "pay later", after an abandoned Mollie payment (also the "try again" button) and in the cron's pay-link email. Set outstanding = price − earlier deposit − sponsoring when the row is created (`lib/registration/submit.ts`)
-  - [ ] **Abandoned Mollie payment sends no email.** Only the webhook's "paid" branch emails, so the registrant gets nothing. Send the pay link on failed / expired / canceled
-  - [ ] **A Mollie error aborts the whole registration.** The visitor sees a generic error and no row is written. Catch it and fall back to "waiting for payment" with a pay link
-  - [ ] **The webhook recalculates the balance and ignores volunteer edits.** The pay page charges `openstaand_eur`, but the webhook recomputes from the price, so a discount entered by a volunteer ends as "deposit paid" instead of "paid" and no confirmation goes out
-  - [ ] **Bank transfer: no confirmation when the money arrives.** Also the `stuur_betaallink` tick box does nothing for these rows, because they have no `betaallink`
-  - [ ] **The bank-transfer confirmation page shows the full price, not the deposit** (the email shows the right amount)
-  - [ ] **Terms / privacy links in the form open in the same tab**, so the visitor loses the filled-in form. Open them in a new tab
-  - [ ] **Error messages hard-code info@insightseminars.be**, which may not receive mail
-  - [ ] **No protection against double registration.** Pressing "back" after Mollie and submitting again creates a second row
+  - [x] **Pay link says "already paid" when nothing was paid.** On registration `openstaand_eur` is set to 0 when someone picks the full amount, so the pay link shows "al betaald" for "pay later", after an abandoned Mollie payment (also the "try again" button) and in the cron's pay-link email. Set outstanding = price − earlier deposit − sponsoring when the row is created (`lib/registration/submit.ts`)
+  - [x] **Abandoned Mollie payment sends no email.** Only the webhook's "paid" branch emails, so the registrant gets nothing. Send the pay link on failed / expired / canceled
+  - [x] **A Mollie error aborts the whole registration.** The visitor sees a generic error and no row is written. Catch it and fall back to "waiting for payment" with a pay link
+  - [x] **The webhook recalculates the balance and ignores volunteer edits.** The pay page charges `openstaand_eur`, but the webhook recomputes from the price, so a discount entered by a volunteer ends as "deposit paid" instead of "paid" and no confirmation goes out
+  - [x] **Bank transfer: no confirmation when the money arrives.** Also the `stuur_betaallink` tick box does nothing for these rows, because they have no `betaallink`
+  - [x] **The bank-transfer confirmation page shows the full price, not the deposit** (the email shows the right amount)
+  - [x] **Terms / privacy links in the form open in the same tab**, so the visitor loses the filled-in form. Open them in a new tab
+  - [x] **Error messages hard-code info@insightseminars.be**, which may not receive mail
+  - [x] **No protection against double registration.** Pressing "back" after Mollie and submitting again creates a second row
+  - [x] **Offer bank transfer next to Mollie.** The form's payment step now asks "online or bank transfer" when Studio → Instellingen has "Overschrijving toestaan" on and an IBAN filled in
+  Volunteers: when a bank transfer arrives, set `status` to `betaald` (and fill `betaald_eur`); the next morning's run sends the confirmation and stamps `bevestiging_verstuurd_op`
 - [ ] Move the logins of every service (Vercel, Sanity, Brevo, Mollie, Google, YouTube) to the team@insightseminars.be email address, and note in the new team Google Drive where the login details are kept. Never put passwords or keys in this repo
 - [ ] Redirect the Dutch domain to the Belgian site. The code already 301s every `insightseminars.nl` / `www.insightseminars.nl` path to the matching `.be` page (`lib/legacy-redirects.ts`, `next.config.ts`), but neither .nl domain is on the Vercel project yet. Steps: Vercel → project → Settings → Domains → add `insightseminars.nl` and `www.insightseminars.nl` *without* a Vercel redirect (so the per-path map in the code is used), then set the DNS records Vercel shows at the .nl registrar (apex `A`, `www` `CNAME`). Check with an old URL that it lands on the right `.be` page
 

@@ -20,13 +20,14 @@ import { generateRegistrationId } from '@/lib/domain/id'
 import { payLinkUrl } from '@/lib/domain/paylink'
 import { formatEuro } from '@/lib/format'
 import { paymentMode } from '@/lib/env'
-import { appendRegistration, type SheetRow } from '@/lib/integrations/sheets'
+import { appendRegistration, listRegistrations, type SheetRow } from '@/lib/integrations/sheets'
 import { createPayment } from '@/lib/integrations/mollie'
 import { buildConsentPdf } from '@/lib/integrations/pdf'
 import type { EmailAttachment } from '@/lib/integrations/brevo'
 import { sendInternalEmail, sendRegistrantEmail } from '@/lib/emails'
 import * as tpl from '@/emails/templates'
-import { optionId, resolveFlow, type FlowContext } from './flow'
+import { bankTransferOffered, optionId, resolveFlow, type FlowContext } from './flow'
+import { findDuplicate } from './duplicate'
 import { makeRegistrationSchema, type RegistrationInput } from './schema'
 import type { ConfirmationState, SubmitResult } from './types'
 
@@ -95,7 +96,7 @@ async function buildFlow(event: InsightEvent, locale: Locale, settings: SiteSett
     prerequisites,
     ageMin,
     ageMax,
-    allowBankTransfer: settings.allowBankTransfer,
+    allowBankTransfer: bankTransferOffered(settings),
     now,
   })
 }
@@ -141,6 +142,26 @@ export async function runSubmitRegistration(payload: {
     const isWaitlist = ctx.flow === 'waitlist'
     if (!isWaitlist && state !== 'open') {
       return { ok: false, error: state === 'waitlist' ? 'full' : 'closed' }
+    }
+
+    // --- Double registration: "back" after Mollie + send again (TODO) ---
+    {
+      const isTeenFlow = ctx.flow === 'teen'
+      const rows = await listRegistrations()
+      const dup = findDuplicate(
+        rows.map((r) => r.values),
+        {
+          eventSlug: event.slug,
+          firstName: isTeenFlow ? clean.teenFirstName : clean.firstName,
+          lastName: isTeenFlow ? clean.teenLastName : clean.lastName,
+          contactEmail: isTeenFlow ? clean.guardianEmail : clean.email,
+        },
+        { waitlist: isWaitlist },
+      )
+      if (dup.kind === 'pay') return { ok: true, redirect: dup.payUrl }
+      if (dup.kind === 'registered') {
+        return { ok: false, error: 'duplicate', reference: dup.registrationId }
+      }
     }
 
     // --- Recompute price on the server (§6.3) ---
@@ -195,9 +216,11 @@ export async function runSubmitRegistration(payload: {
     const isTeen = ctx.flow === 'teen'
 
     // --- Decide status, payment method, confirmation state (§7.1) ---
-    // Bank transfer is only ever driven by the global PAYMENT_MODE ops toggle;
-    // registrants can no longer choose it — paid registrations go through Mollie.
-    const bankTransferMode = paymentMode === 'bank_transfer'
+    // Bank transfer: forced by the PAYMENT_MODE ops toggle, or chosen by the
+    // registrant when Studio allows it and has an IBAN (Instellingen).
+    const bankTransferMode =
+      paymentMode === 'bank_transfer' ||
+      (ctx.allowBankTransfer && clean.paymentMethod === 'transfer')
     let status: string
     let confirmationState: ConfirmationState
     let betaalwijze = ''
@@ -229,6 +252,8 @@ export async function runSubmitRegistration(payload: {
       confirmationState = 'transfer'
       betaalwijze = 'overschrijving'
       ogm = generateOgm()
+      // A personal pay link too, so `stuur_betaallink` works for these rows.
+      payUrl = payLinkUrl(registrationId, locale)
     } else {
       // PAYMENT_MODE=mollie with immediate timing (§8.2): create the payment for
       // the amount due now, store its id, and hand back the checkout URL. If
@@ -240,13 +265,20 @@ export async function runSubmitRegistration(payload: {
       const displayName = isTeen
         ? `${clean.teenFirstName} ${clean.teenLastName}`.trim()
         : `${clean.firstName} ${clean.lastName}`.trim()
-      const created = await createPayment({
-        amount: amounts.payNow,
-        description: `${eventTitle}, ${dates} – ${displayName}`,
-        registrationId,
-        eventSlug: event.slug,
-        locale,
-      })
+      // A Mollie error must never cost us the registration: keep the row as
+      // "waiting for payment" and mail the pay link instead.
+      let created: Awaited<ReturnType<typeof createPayment>> = null
+      try {
+        created = await createPayment({
+          amount: amounts.payNow,
+          description: `${eventTitle}, ${dates} – ${displayName}`,
+          registrationId,
+          eventSlug: event.slug,
+          locale,
+        })
+      } catch (err) {
+        console.error(`[register] Mollie payment for ${registrationId} failed; falling back to pay link:`, err)
+      }
       if (created) {
         mollieId = created.id
         mollieCheckoutUrl = created.checkoutUrl
@@ -305,7 +337,8 @@ export async function runSubmitRegistration(payload: {
       sponsoring_eur: clean.sponsoring === 'ja' ? num(clean.sponsoringAmount) : 0,
       sponsor: clean.sponsor,
       betaald_eur: 0,
-      openstaand_eur: amounts.outstanding,
+      // What is owed before any payment, so a pay link never says "already paid".
+      openstaand_eur: amounts.balance,
       betaalwijze,
       status,
       mollie_ids: mollieId,
@@ -434,7 +467,9 @@ export async function runSubmitRegistration(payload: {
     else if (betaalwijze === 'overschrijving') registrantEmail = tpl.registrationBankTransfer(emailBase, locale)
     // Mollie unavailable: the row stays pending, so mail the personal pay link
     // instead of leaving the registrant without any email.
-    else if (betaalwijze === 'mollie' && !mollieCheckoutUrl) registrantEmail = tpl.payLink(emailBase, locale)
+    else if (betaalwijze === 'mollie' && !mollieCheckoutUrl) {
+      registrantEmail = tpl.payLink({ ...emailBase, remaining: formatEuro(amounts.balance, locale) }, locale)
+    }
     // Mollie immediate: the confirmation email is sent by the webhook on "paid".
 
     if (registrantEmail) {
@@ -455,7 +490,7 @@ export async function runSubmitRegistration(payload: {
           { label: 'Tarief', value: String(tarief) },
           { label: 'Prijs', value: formatEuro(amounts.price, 'nl') },
           { label: 'Nu te betalen', value: formatEuro(amounts.payNow, 'nl') },
-          { label: 'Openstaand', value: formatEuro(amounts.outstanding, 'nl') },
+          { label: 'Openstaand', value: formatEuro(amounts.balance, 'nl') },
           { label: 'Status', value: status },
         ],
         invoice:
@@ -475,7 +510,8 @@ export async function runSubmitRegistration(payload: {
     const params = new URLSearchParams({ ref: registrationId, state: confirmationState })
     params.set('event', event.slug)
     if (confirmationState === 'transfer') {
-      params.set('amount', String(amounts.price))
+      // What is due now: the deposit when that was chosen, else the full price.
+      params.set('amount', String(amounts.payNow || amounts.balance))
       params.set('due', dueDate.toISOString().slice(0, 10))
       if (ogm) params.set('ogm', ogm)
     } else if (confirmationState === 'later' || confirmationState === 'check') {

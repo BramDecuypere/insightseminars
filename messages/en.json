@@ -240,6 +240,7 @@
       "closed": "Registration for this date is no longer possible.",
       "vat": "Please enter a valid enterprise number, for example BE0123456789.",
       "amount": "Please enter an amount in euros, for example 150.",
+      "duplicate": "You are already registered for this activity (reference {reference}). Check your inbox for the confirmation, or email {email} if something is not right.",
       "generic": "Your registration wasn't sent because of a technical problem. Please try again or email {email}."
     }
   },

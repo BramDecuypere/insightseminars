@@ -46,6 +46,14 @@ export interface FlowContext {
   asksAdultQuestion: boolean
 }
 
+/**
+ * Bank transfer is offered next to Mollie when Studio → Instellingen allows it
+ * and has an IBAN to transfer to (without one the option would be useless).
+ */
+export function bankTransferOffered(settings: { allowBankTransfer?: boolean; iban?: string }): boolean {
+  return Boolean(settings.allowBankTransfer) && Boolean(settings.iban?.trim())
+}
+
 export function optionId(o: PriceOption): string {
   return `${o.kind}:${o.label.nl}:${o.amount}`
 }

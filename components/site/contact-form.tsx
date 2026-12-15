@@ -15,7 +15,7 @@ import { submitContact } from '@/app/[locale]/contact/actions'
  * action and shows a success message; nothing is stored. Includes a honeypot,
  * a 3s time trap, autocomplete attributes and an error summary.
  */
-export function ContactForm() {
+export function ContactForm({ contactEmail }: { contactEmail: string }) {
   const t = useTranslations('contactForm')
   const tf = useTranslations('form.fields')
   const te = useTranslations('form.errors')
@@ -69,7 +69,7 @@ export function ContactForm() {
       setDone(true)
       return
     }
-    setBanner(te('generic', { email: 'info@insightseminars.be' }))
+    setBanner(te('generic', { email: contactEmail }))
   }
 
   const fieldClass = 'mt-1.5 block text-base font-semibold text-inkt'

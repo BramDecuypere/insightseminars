@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useLocale, useTranslations } from 'next-intl'
 import { track } from '@vercel/analytics'
 import { Button } from '@/components/ui/button'
+import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/lib/content/types'
 import { makeRegistrationSchema, type RegistrationInput } from '@/lib/registration/schema'
 import type { FlowContext } from '@/lib/registration/flow'
@@ -31,7 +32,7 @@ const STEP_FIELDS: Record<string, (keyof RegistrationInput | string)[]> = {
   teen: ['teenFirstName', 'teenLastName', 'birthDay', 'birthMonth', 'birthYear', 'teenEmail'],
   guardian: ['guardianFirstName', 'guardianLastName', 'guardianEmail', 'guardianPhone', 'relationship', 'street', 'postalCode', 'city', 'country'],
   consent: ['consentMethod', 'consentAccepted', 'consentTypedName', 'consentSignature', 'consentUploadName'],
-  billing: ['payChoice', 'earlierDepositAmount', 'sponsoringAmount', 'invoiceCompany', 'invoiceVat', 'invoiceAddress', 'invoiceEmail', 'peppol'],
+  billing: ['payChoice', 'paymentMethod', 'earlierDepositAmount', 'sponsoringAmount', 'invoiceCompany', 'invoiceVat', 'invoiceAddress', 'invoiceEmail', 'peppol'],
   review: ['terms'],
 }
 
@@ -87,6 +88,7 @@ function defaultValues(): RegistrationInput {
     invoiceEmail: '',
     peppol: '',
     peppolId: '',
+    paymentMethod: 'online',
     terms: false,
   }
 }
@@ -95,10 +97,13 @@ export function RegistrationForm({
   flow,
   summary,
   paymentMode,
+  contactEmail,
 }: {
   flow: FlowContext
   summary: RegistrationSummary
   paymentMode: 'mollie' | 'bank_transfer'
+  /** Studio → Instellingen → e-mail, named in error messages. */
+  contactEmail: string
 }) {
   const t = useTranslations('form')
   const te = useTranslations('form.errors')
@@ -119,7 +124,22 @@ export function RegistrationForm({
   const headingRef = useRef<HTMLHeadingElement>(null)
   // The uploaded consent form (teen flow) is sent as a File, not base64 JSON.
   const consentFileRef = useRef<File | null>(null)
+  // Guards against a double click before React re-renders the disabled button.
+  const inFlight = useRef(false)
   const stepKey = steps[step]
+
+  // Coming back with the browser's back button (e.g. from Mollie) may restore
+  // this page from the back/forward cache while it was still "sending".
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        inFlight.current = false
+        setSubmitting(false)
+      }
+    }
+    window.addEventListener('pageshow', onShow)
+    return () => window.removeEventListener('pageshow', onShow)
+  }, [])
 
   useEffect(() => {
     headingRef.current?.focus()
@@ -144,9 +164,12 @@ export function RegistrationForm({
   }
 
   async function onSubmit(values: RegistrationInput) {
+    if (inFlight.current) return
+    inFlight.current = true
     setSubmitting(true)
     setBanner(null)
     track('register_submit', { event: flow.eventSlug })
+    let navigating = false
     try {
       const res = await submitRegistration({
         locale,
@@ -156,6 +179,8 @@ export function RegistrationForm({
       })
       if (res.ok) {
         track('payment_redirect', { event: flow.eventSlug })
+        // Keep the button disabled while the browser leaves the page.
+        navigating = true
         window.location.assign(res.redirect)
         return
       }
@@ -172,9 +197,18 @@ export function RegistrationForm({
         setBanner(te('priceExpired'))
         return
       }
-      setBanner(te(res.error, { email: 'info@insightseminars.be' }))
+      if (res.error === 'duplicate') {
+        setBanner(te('duplicate', { email: contactEmail, reference: res.reference }))
+        return
+      }
+      setBanner(te(res.error, { email: contactEmail }))
+    } catch {
+      setBanner(te('generic', { email: contactEmail }))
     } finally {
-      setSubmitting(false)
+      if (!navigating) {
+        inFlight.current = false
+        setSubmitting(false)
+      }
     }
   }
 
@@ -185,6 +219,8 @@ export function RegistrationForm({
       <FormProvider {...methods}>
        <ConsentFileContext.Provider value={consentFileRef}>
         <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
+          {/* onSubmit only touches refs when the form is sent, never during render. */}
+          {/* eslint-disable-next-line react-hooks/refs */}
           <form onSubmit={methods.handleSubmit(onSubmit)} noValidate className="relative">
             <Honeypot />
             <p className="text-sm font-semibold text-leisteen">
@@ -208,7 +244,7 @@ export function RegistrationForm({
             )}
 
             <div className="mt-6">
-              <StepContent stepKey={stepKey} />
+              <StepContent stepKey={stepKey} paymentMode={paymentMode} />
             </div>
 
             <div className="mt-8 flex items-center justify-between gap-4">
@@ -237,7 +273,13 @@ export function RegistrationForm({
   )
 }
 
-function StepContent({ stepKey }: { stepKey: string }) {
+function StepContent({
+  stepKey,
+  paymentMode,
+}: {
+  stepKey: string
+  paymentMode: 'mollie' | 'bank_transfer'
+}) {
   switch (stepKey) {
     case 'date':
       return <DateStep />
@@ -252,7 +294,7 @@ function StepContent({ stepKey }: { stepKey: string }) {
     case 'consent':
       return <ConsentStep />
     case 'billing':
-      return <BillingStep />
+      return <BillingStep paymentMode={paymentMode} />
     case 'review':
       return <ReviewStep />
     default:
@@ -272,9 +314,14 @@ function ReviewStep() {
         <span>
           {t.rich('fields.terms', {
             link: (chunks) => (
-              <a href="../terms" className="font-semibold text-avondblauw underline">
+              <Link
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-avondblauw underline"
+              >
                 {chunks}
-              </a>
+              </Link>
             ),
           })}
         </span>
@@ -288,9 +335,14 @@ function ReviewStep() {
       <p className="text-sm text-leisteen">
         {t.rich('fields.privacy', {
           link: (chunks) => (
-            <a href="../privacy" className="font-semibold text-avondblauw underline">
+            <Link
+              href="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-avondblauw underline"
+            >
               {chunks}
-            </a>
+            </Link>
           ),
         })}
       </p>
@@ -311,12 +363,15 @@ function SubmitButton({
   const { control } = useFormContext<RegistrationInput>()
   const earlier = useWatch({ control, name: 'earlierDeposit' })
   const sponsoring = useWatch({ control, name: 'sponsoring' })
+  const method = useWatch({ control, name: 'paymentMethod' })
 
   let label = tp('submitOnline')
   if (flow.waitlist) label = tp('submitWaitlist')
   else if (flow.free) label = tp('submitFree')
   else if (earlier === 'ja' || sponsoring === 'ja') label = tp('submitCheck')
-  else if (paymentMode === 'bank_transfer') label = tp('submitTransfer')
+  else if (paymentMode === 'bank_transfer' || (flow.allowBankTransfer && method === 'transfer')) {
+    label = tp('submitTransfer')
+  }
 
   return (
     <Button type="submit" size="lg" disabled={submitting} aria-busy={submitting}>
