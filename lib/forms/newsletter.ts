@@ -17,4 +17,4 @@ export const newsletterSchema = z.object({
 
 export type NewsletterFormInput = z.infer<typeof newsletterSchema>
 
-export type NewsletterResult = { ok: true } | { ok: false; error: 'generic' }
+export type NewsletterResult = { ok: true } | { ok: false; error: 'generic' | 'email' }

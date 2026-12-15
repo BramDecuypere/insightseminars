@@ -10,7 +10,10 @@ import { newsletterSchema, type NewsletterFormInput, type NewsletterResult } fro
  */
 export async function subscribeNewsletter(data: NewsletterFormInput): Promise<NewsletterResult> {
   const parsed = newsletterSchema.safeParse(data)
-  if (!parsed.success) return { ok: false, error: 'generic' }
+  if (!parsed.success) {
+    const emailInvalid = parsed.error.issues.some((issue) => issue.path[0] === 'email')
+    return { ok: false, error: emailInvalid ? 'email' : 'generic' }
+  }
 
   const clean = parsed.data
 
