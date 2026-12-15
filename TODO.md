@@ -51,7 +51,7 @@
 
 ## Found in the review of 2026-12-15
 
-- [ ] Set up the registrations Google Sheet again in the new team@insightseminars.be Google account (tabs `Inschrijvingen` and `Infosessies`, with the header row the code expects). Share it with the service account (`GOOGLE_SERVICE_ACCOUNT_EMAIL`) as editor, put the new sheet id in `GOOGLE_SHEET_ID` in Vercel, and redeploy, so registrations land in the new account
+- [ ] Registrations sheet in the team@insightseminars.be Google account: the new sheet is live (`GOOGLE_SHEET_ID` updated and redeployed). Still to do: copy any existing registrations from the old sheet, and make one test registration to check that the row arrives
 - [ ] Review the registration process again, end to end: form → payment (Mollie or bank transfer) → row in the sheet → confirmation and internal emails → pay-link cron
 - [ ] Move the logins of every service (Vercel, Sanity, Brevo, Mollie, Google, YouTube) to the team@insightseminars.be email address, and note in the new team Google Drive where the login details are kept. Never put passwords or keys in this repo
 - [ ] Redirect the Dutch domain to the Belgian site. The code already 301s every `insightseminars.nl` / `www.insightseminars.nl` path to the matching `.be` page (`lib/legacy-redirects.ts`, `next.config.ts`), but neither .nl domain is on the Vercel project yet. Steps: Vercel → project → Settings → Domains → add `insightseminars.nl` and `www.insightseminars.nl` *without* a Vercel redirect (so the per-path map in the code is used), then set the DNS records Vercel shows at the .nl registrar (apex `A`, `www` `CNAME`). Check with an old URL that it lands on the right `.be` page
