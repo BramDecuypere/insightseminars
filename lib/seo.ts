@@ -9,6 +9,7 @@ import type {
   Venue,
   VideoClip,
 } from '@/lib/content/types'
+import { localized, OG_LOCALE } from '@/lib/localized'
 
 /**
  * SEO helpers (brief §10). Canonicals always use the production origin, every
@@ -30,9 +31,10 @@ export function absoluteUrl(path: string): string {
 export function alternatesFor(href: Href, locale: Locale): NonNullable<Metadata['alternates']> {
   const nl = absoluteUrl(getPathname({ locale: 'nl', href }))
   const en = absoluteUrl(getPathname({ locale: 'en', href }))
+  const fr = absoluteUrl(getPathname({ locale: 'fr', href }))
   return {
-    canonical: locale === 'en' ? en : nl,
-    languages: { nl, en, 'x-default': nl },
+    canonical: { nl, en, fr }[locale],
+    languages: { nl, en, fr, 'x-default': nl },
   }
 }
 
@@ -57,7 +59,7 @@ export function buildMetadata(opts: {
       description: opts.description,
       url: alternates.canonical as string,
       siteName: 'Insight Seminars België',
-      locale: opts.locale === 'nl' ? 'nl_BE' : 'en_GB',
+      locale: OG_LOCALE[opts.locale],
       type: 'website',
       images: [{ url: opts.image ?? DEFAULT_OG_IMAGE }],
     },
@@ -65,8 +67,8 @@ export function buildMetadata(opts: {
 }
 
 function langOf(eventLanguage: string): string {
-  // 'en-nl'/'nl-en' collapse to the language actually spoken first.
-  return eventLanguage.startsWith('en') ? 'en' : 'nl'
+  // 'en-nl'/'nl-fr' etc. collapse to the language actually spoken first.
+  return eventLanguage.slice(0, 2)
 }
 
 export function organizationJsonLd(settings: SiteSettings) {
@@ -158,7 +160,6 @@ export function videoJsonLd(clip: VideoClip, locale: Locale, uploadDate?: string
   }
 }
 
-function pickPlain(field: { nl: string; en?: string } | undefined, locale: Locale): string | undefined {
-  if (!field) return undefined
-  return (locale === 'en' ? field.en : field.nl) || field.nl || undefined
+function pickPlain(field: { nl: string; en?: string; fr?: string } | undefined, locale: Locale): string | undefined {
+  return localized(field, locale) || undefined
 }

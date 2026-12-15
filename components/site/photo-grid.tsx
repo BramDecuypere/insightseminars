@@ -5,6 +5,7 @@ import { useState, type CSSProperties } from 'react'
 import { Lightbox } from '@/components/site/lightbox'
 import { accentVar } from '@/components/site/accent'
 import type { Accent, ImageAsset, Locale } from '@/lib/content/types'
+import { localized } from '@/lib/localized'
 
 /**
  * Mosaic photo grid (brief §4). Click/tap opens `Lightbox` on that image.
@@ -47,9 +48,9 @@ export function PhotoGrid({
         }
       >
         {images.map((image, i) => {
-          const alt = (locale === 'en' ? image.alt?.en : image.alt?.nl) || image.alt?.nl || ''
+          const alt = localized(image.alt, locale) || ''
           const caption =
-            (locale === 'en' ? image.caption?.en : image.caption?.nl) || image.caption?.nl
+            localized(image.caption, locale)
           return (
             <figure
               key={image.src + i}

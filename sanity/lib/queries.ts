@@ -17,7 +17,7 @@ const VIDEO = /* groq */ `{
   "file": file.asset->url,
   youtubeUrl,
   poster,
-  "captions": { "nl": captionsNl.asset->url, "en": captionsEn.asset->url },
+  "captions": { "nl": captionsNl.asset->url, "en": captionsEn.asset->url, "fr": captionsFr.asset->url },
   title,
   speaker,
   consentConfirmed

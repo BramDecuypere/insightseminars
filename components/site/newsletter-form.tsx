@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { subscribeNewsletter } from '@/app/actions/newsletter'
+import type { Locale } from '@/lib/content/types'
 
 /**
  * Newsletter double opt-in form (brief §7.5), reused by the home band and the
@@ -16,7 +17,7 @@ import { subscribeNewsletter } from '@/app/actions/newsletter'
  */
 export function NewsletterForm({ compact = false }: { compact?: boolean }) {
   const t = useTranslations('newsletter')
-  const locale = useLocale() as 'nl' | 'en'
+  const locale = useLocale() as Locale
   const id = useId()
   const loadedAt = useRef(0)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')

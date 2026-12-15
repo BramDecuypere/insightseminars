@@ -24,7 +24,7 @@ export function verifyPayToken(registrationId: string, token: string | undefined
 }
 
 /** The full pay link for a registration, stored in the sheet's `betaallink` column. */
-export function payLinkUrl(registrationId: string, locale: 'nl' | 'en' = 'nl'): string {
+export function payLinkUrl(registrationId: string, locale: 'nl' | 'en' | 'fr' = 'nl'): string {
   const token = signRegistrationId(registrationId)
   return `${siteUrl}/${locale}/pay/${registrationId}?t=${token}`
 }

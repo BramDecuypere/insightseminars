@@ -38,7 +38,7 @@ export interface CreatePaymentInput {
   description: string
   registrationId: string
   eventSlug: string
-  locale: 'nl' | 'en'
+  locale: 'nl' | 'en' | 'fr'
 }
 
 export interface CreatedPayment {
@@ -62,7 +62,7 @@ export async function createPayment(input: CreatePaymentInput): Promise<CreatedP
     description: input.description.slice(0, 255),
     redirectUrl: `${siteUrl}/${input.locale}/register/confirmation?ref=${input.registrationId}&state=pending`,
     webhookUrl: `${siteUrl}/api/mollie/webhook`,
-    locale: input.locale === 'nl' ? Locale.nl_BE : Locale.en_US,
+    locale: { nl: Locale.nl_BE, en: Locale.en_US, fr: Locale.fr_BE }[input.locale],
     metadata: { registrationId: input.registrationId, eventSlug: input.eventSlug },
   })
   const checkoutUrl = payment.getCheckoutUrl() ?? payment._links?.checkout?.href

@@ -14,6 +14,7 @@ import { getSettings } from '@/lib/content'
 import { DEFAULT_OG_IMAGE, organizationJsonLd } from '@/lib/seo'
 import { routing } from '@/i18n/routing'
 import '../globals.css'
+import { OG_LOCALE, toLocale } from '@/lib/localized'
 
 // Proza Libre, self-hosted via next/font (brief §2, §9.3). No Google Fonts CDN.
 const proza = Proza_Libre({
@@ -43,13 +44,14 @@ export async function generateMetadata({
       default: 'Insight Seminars België',
       template: '%s | Insight Seminars België',
     },
-    description:
-      locale === 'en'
-        ? 'Intensive, experiential personal growth training in Antwerp.'
-        : 'Intensieve, ervaringsgerichte training voor persoonlijke groei in Antwerpen.',
+    description: {
+      nl: 'Intensieve, ervaringsgerichte training voor persoonlijke groei in Antwerpen.',
+      en: 'Intensive, experiential personal growth training in Antwerp.',
+      fr: 'Une formation intensive et expérientielle en développement personnel à Anvers.',
+    }[toLocale(locale)],
     openGraph: {
       siteName: 'Insight Seminars België',
-      locale: locale === 'nl' ? 'nl_BE' : 'en_GB',
+      locale: OG_LOCALE[toLocale(locale)],
       type: 'website',
       images: [{ url: DEFAULT_OG_IMAGE }],
     },
@@ -76,7 +78,7 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
 
   const [t, settings] = await Promise.all([getTranslations('nav'), getSettings()])
-  const htmlLang = locale === 'nl' ? 'nl-BE' : 'en'
+  const htmlLang = { nl: 'nl-BE', en: 'en', fr: 'fr-BE' }[locale]
 
   return (
     <html lang={htmlLang} className={`${proza.variable} bg-background`}>

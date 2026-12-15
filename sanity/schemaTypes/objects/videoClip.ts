@@ -5,9 +5,10 @@ type VideoClipParent = {
   file?: unknown
   youtubeUrl?: unknown
   poster?: { asset?: unknown }
-  title?: { nl?: string; en?: string }
+  title?: { nl?: string; en?: string; fr?: string }
   captionsNl?: { asset?: unknown }
   captionsEn?: { asset?: unknown }
+  captionsFr?: { asset?: unknown }
 }
 
 /**
@@ -29,8 +30,10 @@ const hasOtherClipContent = (parent: VideoClipParent | undefined): boolean =>
     parent?.poster?.asset ||
       parent?.title?.nl ||
       parent?.title?.en ||
+      parent?.title?.fr ||
       parent?.captionsNl?.asset ||
-      parent?.captionsEn?.asset,
+      parent?.captionsEn?.asset ||
+      parent?.captionsFr?.asset,
   )
 
 /**
@@ -109,6 +112,12 @@ export const videoClip = defineType({
     defineField({
       name: 'captionsEn',
       title: 'Ondertiteling Engels (VTT)',
+      type: 'file',
+      options: { accept: '.vtt,text/vtt' },
+    }),
+    defineField({
+      name: 'captionsFr',
+      title: 'Ondertiteling Frans (VTT)',
       type: 'file',
       options: { accept: '.vtt,text/vtt' },
     }),

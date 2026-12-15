@@ -29,9 +29,10 @@ const STATIC_ROUTES: StaticPathname[] = [
 function entry(href: Parameters<typeof getPathname>[0]['href']): MetadataRoute.Sitemap[number] {
   const nl = absoluteUrl(getPathname({ locale: 'nl', href }))
   const en = absoluteUrl(getPathname({ locale: 'en', href }))
+  const fr = absoluteUrl(getPathname({ locale: 'fr', href }))
   return {
     url: nl,
-    alternates: { languages: { nl, en } },
+    alternates: { languages: { nl, en, fr } },
   }
 }
 

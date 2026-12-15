@@ -59,6 +59,7 @@ export default defineConfig({
           languages: [
             { id: 'nl', title: 'Nederlands' },
             { id: 'en', title: 'Engels' },
+            { id: 'fr', title: 'Frans' },
           ],
         },
       },

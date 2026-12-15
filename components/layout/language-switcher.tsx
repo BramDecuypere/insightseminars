@@ -14,17 +14,18 @@ type SwitcherProps = {
   className?: string
   /** Use dark-on-light colors, for placement on a papier surface (e.g. the header, footer). */
   onLight?: boolean
-  /** compact = "NL | EN" (header), full = "Nederlands | English" (mobile sheet), footer = full without the globe icon. */
+  /** compact = "NL | EN | FR" (header), full = "Nederlands | English | Français" (mobile sheet), footer = full without the globe icon. */
   variant?: Variant
 }
 
 const localeLabels: Record<string, { short: string; full: string }> = {
   nl: { short: 'NL', full: 'Nederlands' },
   en: { short: 'EN', full: 'English' },
+  fr: { short: 'FR', full: 'Français' },
 }
 
 /**
- * Plain NL / EN text switch, no flags (brief §4). Renders real localized
+ * Plain NL / EN / FR text switch, no flags (brief §4). Renders real localized
  * links (works without JS, keeps the query string) instead of a JS-only
  * router.replace. useSearchParams requires a Suspense boundary, so the
  * outer component wraps this with a query-less fallback.

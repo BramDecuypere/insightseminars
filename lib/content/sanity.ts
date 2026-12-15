@@ -63,11 +63,12 @@ function blocks(value: unknown): string[] {
 }
 
 function rich(value: unknown): LocaleRichText | undefined {
-  const v = value as { nl?: unknown; en?: unknown } | undefined
+  const v = value as { nl?: unknown; en?: unknown; fr?: unknown } | undefined
   if (!v) return undefined
   const nl = blocks(v.nl)
   const en = v.en ? blocks(v.en) : undefined
-  return { nl, ...(en && en.length ? { en } : {}) }
+  const fr = v.fr ? blocks(v.fr) : undefined
+  return { nl, ...(en && en.length ? { en } : {}), ...(fr && fr.length ? { fr } : {}) }
 }
 
 /** Array of captionedPhoto objects, dropping any entry without an image asset. */

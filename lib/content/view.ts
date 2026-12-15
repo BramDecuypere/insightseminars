@@ -98,7 +98,7 @@ export function toEventView(
     venueName: venue?.name ?? '',
     city: venue?.city ?? '',
     online: Boolean(event.online),
-    facilitators: facs.join(locale === 'nl' ? ' en ' : ' & '),
+    facilitators: facs.join({ nl: ' en ', en: ' & ', fr: ' et ' }[locale]),
     language: event.language,
     scheduleNote: pick(event.scheduleNote, locale),
     fromPrice: lowestPrice(event.priceOptions, now),
