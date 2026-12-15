@@ -122,7 +122,7 @@ export default async function ProgramPage({ params }: Props) {
         const prog = programsAll.find((p) => p.slug === s)
         return prog ? pick(prog.title, l) : s
       })
-      .join(l === "nl" ? " en " : " & ")
+      .join({ nl: " en ", en: " & ", fr: " et " }[l])
     facts.push({ icon: Tag, label: tc("prerequisite"), value: names })
   }
 
@@ -215,7 +215,7 @@ export default async function ProgramPage({ params }: Props) {
               ) : null}
 
               {program.videoClip ? (
-                <VideoClip clip={program.videoClip} locale={l} playLabel={pick({ nl: "Bekijk de video", en: "Watch the video" }, l)} />
+                <VideoClip clip={program.videoClip} locale={l} playLabel={pick({ nl: "Bekijk de video", en: "Watch the video", fr: "Regarder la vidéo" }, l)} />
               ) : null}
 
               {program.outcomes.length > 0 ? (

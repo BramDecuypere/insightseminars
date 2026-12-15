@@ -43,7 +43,11 @@ function LanguageSwitcherLinks({
 
   return (
     <div
-      className={cn('flex items-center gap-2 text-sm', className)}
+      className={cn(
+        'flex items-center text-sm',
+        variant === 'full' ? 'flex-wrap gap-x-1' : 'gap-2',
+        className,
+      )}
       role="group"
       aria-label={t('language')}
     >
@@ -58,7 +62,10 @@ function LanguageSwitcherLinks({
         const label = localeLabels[locale]
 
         return (
-          <span key={locale} className="flex items-center gap-2">
+          <span
+            key={locale}
+            className={cn('flex items-center', variant === 'full' ? 'gap-1' : 'gap-2')}
+          >
             {i > 0 && (
               <span
                 className={onLight ? 'text-leisteen/50' : 'text-papier/40'}
@@ -76,7 +83,8 @@ function LanguageSwitcherLinks({
               aria-label={label.full}
               aria-current={isActive ? 'true' : undefined}
               className={cn(
-                'flex min-h-11 items-center rounded-sm px-1.5 font-semibold transition-colors',
+                'flex min-h-11 items-center rounded-sm font-semibold transition-colors',
+                variant === 'full' ? 'px-1' : 'px-1.5',
                 isActive
                   ? onLight
                     ? 'text-inkt'

@@ -846,7 +846,7 @@ export const contactPage: ContactPage = {
     follow: { nl: 'Volg ons', en: 'Follow us', fr: 'Suis-nous' },
   },
   seo: {
-    title: { nl: 'Contact | Insight Seminars België', en: 'Contact | Insight Seminars België', fr: 'Contact | Insight Seminars België' },
+    title: { nl: 'Contact', en: 'Contact', fr: 'Contact' },
     description: { nl: 'Stel je vraag over seminars, inschrijvingen of Tiener Insight.', en: 'Ask your question about seminars, registrations or Teen Insight.', fr: 'Pose ta question sur les séminaires, les inscriptions ou Teen Insight.' },
   },
 }

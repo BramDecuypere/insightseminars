@@ -20,9 +20,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({
     title:
       {
-        nl: 'Veelgestelde vragen | Insight Seminars België',
-        en: 'FAQ | Insight Seminars België',
-        fr: 'Questions fréquentes | Insight Seminars België',
+        nl: 'Veelgestelde vragen',
+        en: 'FAQ',
+        fr: 'Questions fréquentes',
       }[l],
     description: t('lead'),
     href: '/faq',

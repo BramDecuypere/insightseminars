@@ -12,7 +12,19 @@ import type { FlowContext } from './flow'
  */
 
 const YESNO = ['ja', 'nee'] as const
-const yesNo = z.enum(YESNO)
+const yesNo = z.enum(YESNO, { error: 'choose' })
+
+/**
+ * An optional choice (radio group). react-hook-form reports an unchecked group
+ * as `null`, so normalise that to '' and keep Zod's built-in English messages
+ * out of the UI by using the stable `choose` code.
+ */
+function optionalChoice<const T extends readonly [string, ...string[]]>(values: T) {
+  return z.preprocess(
+    (v) => (v === null || v === undefined ? '' : v),
+    z.union([z.enum(values), z.literal('')], { error: 'choose' }),
+  )
+}
 
 /** Optional-looking base: every field exists so react-hook-form stays controlled. */
 const base = z.object({
@@ -34,7 +46,7 @@ const base = z.object({
   postalCode: z.string().optional().default(''),
   city: z.string().optional().default(''),
   country: z.string().optional().default('België'),
-  isAdult: z.union([yesNo, z.literal('')]).optional().default(''),
+  isAdult: optionalChoice(YESNO).default(''),
 
   // Teen.
   teenFirstName: z.string().optional().default(''),
@@ -49,10 +61,10 @@ const base = z.object({
   guardianLastName: z.string().optional().default(''),
   guardianEmail: z.string().optional().default(''),
   guardianPhone: z.string().optional().default(''),
-  relationship: z.union([z.enum(['parent', 'guardian']), z.literal('')]).optional().default(''),
+  relationship: optionalChoice(['parent', 'guardian']).default(''),
 
   // Consent (teen under 18).
-  consentMethod: z.union([z.enum(['sign', 'upload']), z.literal('')]).optional().default(''),
+  consentMethod: optionalChoice(['sign', 'upload']).default(''),
   consentTypedName: z.string().optional().default(''),
   consentAccepted: z.boolean().optional().default(false),
   // PNG data URL from signature_pad (online signing).
@@ -63,13 +75,13 @@ const base = z.object({
   // Step: emergency & agreements.
   emergencyName: z.string().optional().default(''),
   emergencyPhone: z.string().optional().default(''),
-  photoConsent: z.union([yesNo, z.literal('')]).optional().default(''),
-  whatsapp: z.union([yesNo, z.literal('')]).optional().default(''),
+  photoConsent: optionalChoice(YESNO).default(''),
+  whatsapp: optionalChoice(YESNO).default(''),
   intention: z.string().optional().default(''),
   referral: z.string().optional().default(''),
 
   // Step: payment & invoicing.
-  payChoice: z.enum(['volledig', 'voorschot']).optional().default('volledig'),
+  payChoice: z.enum(['volledig', 'voorschot'], { error: 'choose' }).optional().default('volledig'),
   earlierDeposit: yesNo.optional().default('nee'),
   earlierDepositAmount: z.string().optional().default(''),
   sponsoring: yesNo.optional().default('nee'),
@@ -81,7 +93,7 @@ const base = z.object({
   invoiceAddress: z.string().optional().default(''),
   invoiceSameAddress: z.boolean().optional().default(true),
   invoiceEmail: z.string().optional().default(''),
-  peppol: z.union([z.enum(['ja', 'nee', 'unknown']), z.literal('')]).optional().default(''),
+  peppol: optionalChoice(['ja', 'nee', 'unknown']).default(''),
   peppolId: z.string().optional().default(''),
 
   // Step: review.
