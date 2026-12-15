@@ -288,6 +288,7 @@ function communityPageDoc(c: CommunityPage) {
     _type: 'communityPage',
     hero: c.hero,
     belgium: { heading: c.belgium.heading, body: c.belgium.body },
+    volunteers: { ...c.volunteers, roles: withKeys(c.volunteers.roles) },
     international: {
       heading: c.international.heading,
       body: c.international.body,

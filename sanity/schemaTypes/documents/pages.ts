@@ -370,6 +370,26 @@ export const communityPage = defineType({
     communityBlock('belgium', 'België', 5, {
       description: 'De sociale kanalen onder dit blok beheer je in Instellingen → Links → "Sociale kanalen".',
     }),
+    defineField({
+      name: 'volunteers',
+      title: 'Vrijwilligers',
+      description:
+        'Blok onder België dat mensen uitnodigt om mee te werken. De knop opent het contactformulier met onderwerp "Meewerken als vrijwilliger". Lege velden tonen de standaardtekst.',
+      type: 'object',
+      fields: [
+        defineField({ name: 'heading', title: 'Kop', type: 'localeString' }),
+        defineField({ name: 'body', title: 'Tekst', type: 'localeText' }),
+        defineField({
+          name: 'roles',
+          title: 'Manieren om te helpen',
+          description: 'Korte blokken, bijvoorbeeld "Tijdens een seminar" of "Achter de schermen". Ideaal 2 tot 4.',
+          type: 'array',
+          of: [arr('titledText')],
+          validation: (r) => r.max(6),
+        }),
+        defineField({ name: 'ctaLabel', title: 'Knoptekst', type: 'localeString' }),
+      ],
+    }),
     communityBlock('international', 'Wereldwijd', 3, {
       description: 'De link van de internationale kalender beheer je in Instellingen → Links.',
       extraFields: [

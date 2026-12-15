@@ -41,9 +41,14 @@ export function ContactForm() {
   })
 
   // Stamp the load time after mount (time trap, brief §7.4); Date.now() must
-  // not run during render.
+  // not run during render. A `?subject=volunteer` link (Community page)
+  // preselects the subject; read here so the page stays static.
   useEffect(() => {
     setValue('formLoadedAt', Date.now())
+    const subject = new URLSearchParams(window.location.search).get('subject')
+    if (subject && (CONTACT_SUBJECTS as readonly string[]).includes(subject)) {
+      setValue('subject', subject as ContactInput['subject'])
+    }
   }, [setValue])
 
   const errorFor = (name: keyof ContactInput) => {
