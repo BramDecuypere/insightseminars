@@ -1,6 +1,7 @@
 /**
- * One-off migration: fill the French (`fr`) fields of the Sanity homePage
- * document with the reviewed translations from the mock seed.
+ * One-off migration: fill the French (`fr`) fields of every Sanity document
+ * (pages, programs, events, FAQ, team, settings, ...) with the reviewed
+ * translations from the mock seed.
  *
  * Matching is done on the Dutch text: a field only gets French when its
  * current Dutch value is identical to the seed's Dutch value. Fields that were
@@ -9,8 +10,8 @@
  * script is safe to re-run.
  *
  * Usage:
- *   npx tsx scripts/migrate-homepage-fr.ts --dry-run   # review the plan, no writes
- *   npx tsx scripts/migrate-homepage-fr.ts              # apply
+ *   npx tsx scripts/migrate-fr.ts --dry-run   # review the plan, no writes
+ *   npx tsx scripts/migrate-fr.ts              # apply
  *
  * Needs SANITY_API_WRITE_TOKEN (never set this on Vercel) plus the public
  * project id/dataset env vars, same as scripts/seed.ts.
@@ -87,13 +88,14 @@ function planPatches(node: unknown, path: string, translations: Map<string, Loca
 
 async function run() {
   const translations = new Map<string, LocaleValue>()
-  collectTranslations(mock.homePage, translations)
+  collectTranslations(Object.values(mock), translations)
 
-  const ids: string[] = await client.fetch(`*[_type == "homePage"]._id`)
+  const ids: string[] = await client.fetch(`*[!(_type match "sanity.*") && !(_type match "system.*")]._id`)
   if (ids.length === 0) {
-    console.log('Geen homePage-document gevonden.')
+    console.log('Geen documenten gevonden.')
     return
   }
+  let total = 0
 
   for (const id of ids) {
     const doc = await client.getDocument(id)
@@ -101,6 +103,8 @@ async function run() {
     planPatches(doc, '', translations, plan)
 
     const count = Object.keys(plan.set).length
+    if (count === 0 && plan.skipped.length === 0) continue
+    total += count
     console.log(`\n${id}: ${count} Franse velden in te vullen`)
     for (const path of Object.keys(plan.set)) console.log(`  + ${path}`)
     if (plan.skipped.length) {
@@ -114,6 +118,7 @@ async function run() {
     }
   }
 
+  console.log(`\nTotaal: ${total} Franse velden.`)
   if (dryRun) console.log('\nDry run: er is niets weggeschreven.')
 }
 
