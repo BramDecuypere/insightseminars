@@ -53,7 +53,7 @@ export interface CreatedPayment {
 export async function createPayment(input: CreatePaymentInput): Promise<CreatedPayment | null> {
   if (!configured()) {
     console.log(
-      `[v0] (mollie stub) create payment ${toMollieValue(input.amount)} EUR for ${input.registrationId}`,
+      `[mollie stub] create payment ${toMollieValue(input.amount)} EUR for ${input.registrationId}`,
     )
     return null
   }
@@ -80,7 +80,7 @@ export async function createPayment(input: CreatePaymentInput): Promise<CreatedP
  */
 export async function getPayment(id: string): Promise<Payment | null> {
   if (!configured()) {
-    console.log(`[v0] (mollie stub) get payment ${id}`)
+    console.log(`[mollie stub] get payment ${id}`)
     return null
   }
   return client().payments.get(id)

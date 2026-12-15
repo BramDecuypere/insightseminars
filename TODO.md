@@ -34,17 +34,17 @@
 ## Pre-launch checklist
 
 ### Code fixes
-- [ ] Fail loudly in production when Sheets, Mollie or Brevo keys are missing. Today a registration is silently dropped (the visitor still sees success) and the full row, including personal data, is written to the server log (`lib/integrations/sheets.ts`).
-- [ ] Surface Brevo send failures (`lib/integrations/brevo.ts:59`). They are only logged now, so:
+- [x] Fail loudly in production when Sheets, Mollie or Brevo keys are missing. Done: on the live deployment a missing Sheets config now throws (the visitor sees an error), missing keys log as errors, and row contents are no longer logged. Today a registration is silently dropped (the visitor still sees success) and the full row, including personal data, is written to the server log (`lib/integrations/sheets.ts`).
+- [x] Surface Brevo send failures (`lib/integrations/brevo.ts`). Done: `sendEmail` returns whether Brevo accepted the email; the webhook only stamps after a successful send (else 500 so Mollie retries), the cron only clears the box after a successful send, and the contact form shows an error instead of a false success. They are only logged now, so:
   - the Mollie webhook stamps `bevestiging_verstuurd_op` before the confirmation is actually sent
   - the pay-link cron clears `stuur_betaallink` even when the email failed
-- [ ] Pay-link cron: one failing row aborts the whole run; continue with the remaining rows and report the failures
+- [x] Pay-link cron: one failing row aborts the whole run; continue with the remaining rows and report the failures
 - [ ] (Low) Mollie webhook: guard against two concurrent "paid" callbacks sending the confirmation twice
-- [ ] Cleanup: remove stale "Prompt N" comments (e.g. `components/register/steps.tsx:193`) and the `[v0]` log prefixes
+- [x] Cleanup: remove stale "Prompt N" comments (e.g. `components/register/steps.tsx:193`) and the `[v0]` log prefixes
 
 ### Vercel / Sanity setup
-- [ ] Set all integration env vars in Vercel production. Set: `MOLLIE_API_KEY`, `GOOGLE_*`, `BREVO_*`, `EMAIL_FROM`, `PAYMENT_MODE`, `NEXT_PUBLIC_SITE_URL`. Still missing: `PAYMENT_LINK_SECRET` (without it pay links are signed with the public fallback in `lib/domain/paylink.ts`, so anyone can forge one). `NEXT_PUBLIC_SITE_URL` is set but points at `insightseminarsbelgium.vercel.app` instead of `https://www.insightseminars.be` (canonical/hreflang tags, pay links, Mollie redirect and the newsletter redirect all use it)
-- [ ] Set `CRON_SECRET` in Vercel, otherwise the daily pay-link cron is always rejected
+- [x] Set all integration env vars in Vercel production (`MOLLIE_API_KEY`, `PAYMENT_LINK_SECRET`, `GOOGLE_*`, `BREVO_*`, `EMAIL_FROM`, `PAYMENT_MODE`, `NEXT_PUBLIC_SITE_URL`). On 2026-12-15 `PAYMENT_LINK_SECRET` was added and `NEXT_PUBLIC_SITE_URL` changed from the vercel.app address to `https://www.insightseminars.be`
+- [x] Set `CRON_SECRET` in Vercel, otherwise the daily pay-link cron is always rejected (set 2026-12-15)
 - [ ] Set `SANITY_REVALIDATE_SECRET` in Vercel and add the matching webhook in Sanity (→ `/api/revalidate`), so Studio changes show instantly instead of after up to 60 s. The secret is set in Vercel; the Sanity webhook is not checked yet
 - [ ] Run one live Mollie test payment end to end. The webhook URL needs no registration in Mollie: the code sends it with every payment (`lib/integrations/mollie.ts`)
 - [ ] Check that the registrations sheet has the expected header row (columns are mapped by header name)
@@ -53,6 +53,6 @@
 
 - [ ] Delete the old `BREVO_API_KEY` rows in Vercel (production, preview, development). The site now reads `BREVO_API_KEY_INSIGHT_SEMINARS` first
 - [ ] Edit the French text that is already in Sanity Studio (the repo fixes in PR 30 only changed the seed)
-- [ ] About 37 seed fields in `lib/content/mock.ts` have no English
+- [ ] 36 seed fields in `lib/content/mock.ts` had no English, so the live English FAQ and programme pages showed Dutch. English is now in the seed; run `pnpm migrate:en` once (needs `SANITY_API_WRITE_TOKEN`) to copy it into Sanity
 - [ ] Brevo rejects API calls from Vercel unless its authorised-IPs check stays off (Vercel IPs aren't static). Keep it off, or route through a fixed IP
 

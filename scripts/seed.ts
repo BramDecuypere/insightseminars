@@ -1,5 +1,5 @@
 /**
- * Seed script (brief Prompt 4, §13). Run with `pnpm seed`.
+ * Seed script (brief §13). Run with `pnpm seed`.
  *
  * - createOrReplace with deterministic IDs (re-running is safe and idempotent).
  * - Content comes from lib/content/mock.ts.

@@ -11,7 +11,8 @@ import {
 
 /**
  * Contact form server action (brief §7.4). Emails NOTIFY_EMAIL with `replyTo`
- * set to the sender, then reports success. Nothing is stored. The internal
+ * set to the sender. Nothing is stored, so if Brevo does not accept the email
+ * the visitor gets the generic error instead of a false success. The internal
  * email is always in Dutch. Form payloads are never logged (brief §11).
  */
 
@@ -70,13 +71,14 @@ export async function submitContact({ data }: { data: ContactInput }): Promise<C
     clean.message,
   ].join('\n')
 
-  await sendEmail({
+  const sent = await sendEmail({
     to: { email: env.NOTIFY_EMAIL },
     replyTo: { email: clean.email, name: clean.name },
     subject: `Nieuw contactbericht — ${subjectLabel}`,
     html,
     text,
   })
+  if (!sent) return { ok: false, error: 'generic' }
 
   return { ok: true }
 }

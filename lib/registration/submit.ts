@@ -380,7 +380,7 @@ export async function runSubmitRegistration(payload: {
           }),
         )
       } catch (err) {
-        console.error('[v0] consent PDF build failed:', err)
+        console.error('[register] consent PDF build failed:', err)
       }
       if (payload.consentFile) {
         const buf = Buffer.from(await payload.consentFile.arrayBuffer())
@@ -435,7 +435,7 @@ export async function runSubmitRegistration(payload: {
     // Mollie unavailable: the row stays pending, so mail the personal pay link
     // instead of leaving the registrant without any email.
     else if (betaalwijze === 'mollie' && !mollieCheckoutUrl) registrantEmail = tpl.payLink(emailBase, locale)
-    // Mollie immediate: the confirmation email is sent by the webhook on "paid" (Prompt 6).
+    // Mollie immediate: the confirmation email is sent by the webhook on "paid".
 
     if (registrantEmail) {
       await sendRegistrantEmail(registrantEmail, recipient, consentAttachments)
@@ -484,7 +484,7 @@ export async function runSubmitRegistration(payload: {
 
     return { ok: true, redirect: `/${locale}/register/confirmation?${params.toString()}` }
   } catch (err) {
-    console.error('[v0] submitRegistration failed:', err)
+    console.error('[register] submitRegistration failed:', err)
     return { ok: false, error: 'generic' }
   }
 }

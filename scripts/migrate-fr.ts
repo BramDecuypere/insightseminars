@@ -1,17 +1,18 @@
 /**
- * One-off migration: fill the French (`fr`) fields of every Sanity document
- * (pages, programs, events, FAQ, team, settings, ...) with the reviewed
- * translations from the mock seed.
+ * One-off migration: fill the French (`fr`) fields, or with `--locale=en` the
+ * English (`en`) fields, of every Sanity document (pages, programs, events,
+ * FAQ, team, settings, ...) with the reviewed translations from the mock seed.
  *
  * Matching is done on the Dutch text: a field only gets French when its
  * current Dutch value is identical to the seed's Dutch value. Fields that were
  * edited in Studio since seeding are listed as "skipped" so an editor can
- * translate them by hand. Existing French values are never overwritten, so the
- * script is safe to re-run.
+ * translate them by hand. Existing values in the target language are never
+ * overwritten, so the script is safe to re-run.
  *
  * Usage:
  *   npx tsx scripts/migrate-fr.ts --dry-run   # review the plan, no writes
  *   npx tsx scripts/migrate-fr.ts              # apply
+ *   npx tsx scripts/migrate-fr.ts --locale=en  # same for English (pnpm migrate:en)
  *
  * Needs SANITY_API_WRITE_TOKEN (never set this on Vercel) plus the public
  * project id/dataset env vars, same as scripts/seed.ts.
@@ -24,6 +25,9 @@ const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production'
 const token = process.env.SANITY_API_WRITE_TOKEN
 const dryRun = process.argv.includes('--dry-run')
+const localeArg = process.argv.find((arg) => arg.startsWith('--locale='))?.slice('--locale='.length)
+const target: 'fr' | 'en' = localeArg === 'en' ? 'en' : 'fr'
+const targetLabel = target === 'en' ? 'Engelse' : 'Franse'
 
 if (!projectId) throw new Error('NEXT_PUBLIC_SANITY_PROJECT_ID ontbreekt.')
 if (!token) throw new Error('SANITY_API_WRITE_TOKEN ontbreekt (alleen lokaal instellen).')
@@ -48,14 +52,14 @@ const isLocaleValue = (value: unknown): value is LocaleValue =>
 
 const serialize = (value: LocaleValue) => JSON.stringify(value)
 
-/** Dutch text -> French text, collected from every localized field in the seed. */
+/** Dutch text -> target-language text, collected from every localized field in the seed. */
 function collectTranslations(node: unknown, out: Map<string, LocaleValue>) {
   if (Array.isArray(node)) {
     node.forEach((item) => collectTranslations(item, out))
     return
   }
   if (!isRecord(node)) return
-  if (isLocaleValue(node.nl) && isLocaleValue(node.fr)) out.set(serialize(node.nl), node.fr)
+  if (isLocaleValue(node.nl) && isLocaleValue(node[target])) out.set(serialize(node.nl), node[target] as LocaleValue)
   Object.values(node).forEach((child) => collectTranslations(child, out))
 }
 
@@ -72,10 +76,11 @@ function planPatches(node: unknown, path: string, translations: Map<string, Loca
   if (!isRecord(node)) return
 
   if (isLocaleValue(node.nl)) {
-    const hasFrench = Array.isArray(node.fr) ? node.fr.length > 0 : Boolean(node.fr)
-    if (!hasFrench && (Array.isArray(node.nl) ? node.nl.length > 0 : node.nl.trim())) {
-      const french = translations.get(serialize(node.nl))
-      if (french) plan.set[`${path}.fr`] = french
+    const current = node[target]
+    const hasTarget = Array.isArray(current) ? current.length > 0 : Boolean(current)
+    if (!hasTarget && (Array.isArray(node.nl) ? node.nl.length > 0 : node.nl.trim())) {
+      const translated = translations.get(serialize(node.nl))
+      if (translated) plan.set[`${path}.${target}`] = translated
       else plan.skipped.push(path)
     }
   }
@@ -105,7 +110,7 @@ async function run() {
     const count = Object.keys(plan.set).length
     if (count === 0 && plan.skipped.length === 0) continue
     total += count
-    console.log(`\n${id}: ${count} Franse velden in te vullen`)
+    console.log(`\n${id}: ${count} ${targetLabel} velden in te vullen`)
     for (const path of Object.keys(plan.set)) console.log(`  + ${path}`)
     if (plan.skipped.length) {
       console.log(`  ${plan.skipped.length} velden overgeslagen (Nederlandse tekst gewijzigd in Studio, vertaal handmatig):`)
@@ -118,7 +123,7 @@ async function run() {
     }
   }
 
-  console.log(`\nTotaal: ${total} Franse velden.`)
+  console.log(`\nTotaal: ${total} ${targetLabel} velden.`)
   if (dryRun) console.log('\nDry run: er is niets weggeschreven.')
 }
 

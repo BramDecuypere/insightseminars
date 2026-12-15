@@ -1,5 +1,5 @@
 import 'server-only'
-import { env, hasKeys, isProd } from '@/lib/env'
+import { env, hasKeys, isLiveProduction, isProd } from '@/lib/env'
 
 /**
  * Brevo transactional email + newsletter double opt-in (brief §8.4). Uses the
@@ -32,11 +32,18 @@ function parseSender(): { email: string; name?: string } {
   return { email: raw.trim() }
 }
 
-export async function sendEmail(input: SendEmailInput): Promise<void> {
+/**
+ * Send one transactional email. Resolves to true when Brevo accepted it, false
+ * otherwise. It never throws, so callers decide what a failed send means (for
+ * example: don't stamp "sent" in the sheet, or let a webhook retry).
+ */
+export async function sendEmail(input: SendEmailInput): Promise<boolean> {
   if (!hasKeys(['BREVO_API_KEY'], 'Brevo')) {
     // No recipient address in the log (brief §11: no personal data in logs).
-    console.log(`[v0] (brevo stub) transactional email skipped: "${input.subject}"`)
-    return
+    console.log(`[brevo stub] transactional email skipped: "${input.subject}"`)
+    // Pretend success in dev/preview so flows can be exercised; on the live
+    // site a missing key means the email was not sent.
+    return !isLiveProduction
   }
   const body = {
     sender: parseSender(),
@@ -47,20 +54,27 @@ export async function sendEmail(input: SendEmailInput): Promise<void> {
     textContent: input.text,
     attachment: input.attachments?.map((a) => ({ name: a.name, content: a.content })),
   }
-  const res = await fetch(`${API}/smtp/email`, {
-    method: 'POST',
-    headers: {
-      'api-key': env.BREVO_API_KEY as string,
-      'content-type': 'application/json',
-      accept: 'application/json',
-    },
-    body: JSON.stringify(body),
-  })
+  let res: Response
+  try {
+    res = await fetch(`${API}/smtp/email`, {
+      method: 'POST',
+      headers: {
+        'api-key': env.BREVO_API_KEY as string,
+        'content-type': 'application/json',
+        accept: 'application/json',
+      },
+      body: JSON.stringify(body),
+    })
+  } catch (err) {
+    console.error('[brevo] send failed (network):', err)
+    return false
+  }
   if (!res.ok) {
     const detail = await res.text().catch(() => '')
-    // Never let a mail failure break the registration; log and continue.
     console.error(`[brevo] send failed (${res.status}): ${detail}`)
+    return false
   }
+  return true
 }
 
 export interface NewsletterInput {
@@ -75,7 +89,7 @@ export async function startDoubleOptin({ email, locale }: NewsletterInput): Prom
   const templateKey = `BREVO_DOI_TEMPLATE_ID_${suffix}` as const
   if (!hasKeys(['BREVO_API_KEY', listKey, templateKey], 'Brevo newsletter')) {
     // No subscriber address in the log (brief §11: no personal data in logs).
-    console.log(`[v0] (brevo stub) double opt-in skipped (${locale})`)
+    console.log(`[brevo stub] double opt-in skipped (${locale})`)
     // In dev/preview the stub "succeeds" so the flow can be exercised without
     // Brevo keys. In production a missing configuration must NOT report success:
     // returning false surfaces the error state instead of faking a confirmation.

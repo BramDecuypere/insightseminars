@@ -190,7 +190,7 @@ export function GuardianStep() {
   )
 }
 
-/** Consent step — placeholder until Prompt 6 wires signature_pad + PDF. */
+/** Consent step. */
 export function ConsentStep() {
   const t = useTranslations('form.consent')
   const ts = useTranslations('form.steps')

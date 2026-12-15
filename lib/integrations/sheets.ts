@@ -1,13 +1,15 @@
 import 'server-only'
 import { auth, sheets, type sheets_v4 } from '@googleapis/sheets'
-import { env, hasKeys } from '@/lib/env'
+import { env, hasKeys, isLiveProduction } from '@/lib/env'
 
 /**
  * Google Sheets adapter (brief §8.3). Columns are mapped by HEADER NAME, never
  * by position, so volunteers can freely insert their own columns. Booleans are
  * stored as `ja`/`nee`; timestamps as "YYYY-MM-DD HH:mm" in Brussels time
  * (formatted by the caller). When the service account is not configured, every
- * function logs and no-ops instead of crashing (dev/preview).
+ * function logs and no-ops in dev/preview. On the live site a missing
+ * configuration throws instead, so a registration is never silently dropped.
+ * Row contents are never logged (brief §11: no personal data in logs).
  */
 
 export const REGISTRATIONS_TAB = 'Inschrijvingen'
@@ -17,10 +19,14 @@ export const INFO_SESSIONS_TAB = 'Infosessies'
 export type SheetRow = Record<string, string | number | boolean | null | undefined>
 
 function configured(): boolean {
-  return hasKeys(
+  const ok = hasKeys(
     ['GOOGLE_SERVICE_ACCOUNT_EMAIL', 'GOOGLE_PRIVATE_KEY', 'GOOGLE_SHEET_ID'],
     'Google Sheets',
   )
+  if (!ok && isLiveProduction) {
+    throw new Error('[sheets] Google Sheets is not configured in production')
+  }
+  return ok
 }
 
 let cached: sheets_v4.Sheets | null = null
@@ -57,7 +63,7 @@ async function readHeaders(tab: string): Promise<string[]> {
 /** Append one row to a tab, placing each value under its matching header. */
 async function appendByHeader(tab: string, row: SheetRow): Promise<void> {
   if (!configured()) {
-    console.log(`[v0] (sheets stub) append to ${tab}:`, row)
+    console.log(`[sheets stub] append to ${tab} skipped`)
     return
   }
   const headers = await readHeaders(tab)
@@ -94,7 +100,7 @@ export interface FoundRow {
 /** Find a registration by its id. Returns null when not configured or absent. */
 export async function findRegistration(id: string): Promise<FoundRow | null> {
   if (!configured()) {
-    console.log(`[v0] (sheets stub) find registration ${id}`)
+    console.log(`[sheets stub] find registration ${id}`)
     return null
   }
   const res = await client().spreadsheets.values.get({
@@ -124,7 +130,7 @@ export async function findRegistration(id: string): Promise<FoundRow | null> {
  */
 export async function listRegistrations(): Promise<FoundRow[]> {
   if (!configured()) {
-    console.log('[v0] (sheets stub) list registrations')
+    console.log('[sheets stub] list registrations')
     return []
   }
   const res = await client().spreadsheets.values.get({
@@ -162,7 +168,7 @@ function columnLetter(index: number): string {
  */
 export async function updateRegistration(id: string, patch: SheetRow): Promise<void> {
   if (!configured()) {
-    console.log(`[v0] (sheets stub) update registration ${id}:`, patch)
+    console.log(`[sheets stub] update registration ${id} skipped`)
     return
   }
   const found = await findRegistration(id)
