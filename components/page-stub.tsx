@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 
 /**
- * Minimal page scaffold used for Prompt 1 stubs. Real page content is built in
- * Prompts 2–3. Kept single-H1 and localized so no Dutch/English text mixes.
+ * Minimal page scaffold for simple pages (e.g. the newsletter confirmation).
+ * Kept single-H1 and localized so no languages mix on one page.
  */
 export function PageStub({
   title,

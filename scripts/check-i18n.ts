@@ -1,6 +1,6 @@
 /**
  * Fails the build when messages/nl.json and messages/en.json have diverging
- * key sets (brief Prompt 8). Compares the full nested key paths in both
+ * key sets. Compares the full nested key paths in both
  * directions so a key added to one locale but not the other breaks CI.
  */
 import { readFileSync } from 'node:fs'

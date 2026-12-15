@@ -1,6 +1,6 @@
 /**
  * Content model (brief §5.2). One document holds both languages side by side.
- * These are the shapes the app renders; Prompt 4 maps them onto Sanity and
+ * These are the shapes the app renders; `sanity/lib` maps them onto Sanity and
  * generates matching GROQ/TypeGen types. Personal data never appears here.
  */
 

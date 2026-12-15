@@ -1,7 +1,7 @@
 # TODO
 
-- [ ] Create a dedicated email address for this organisation
-- [ ] Ensure Mollie and Brevo are functional
+- [x] Create a dedicated email address for this organisation (team@insightseminars.be, with newsletter@ as alias)
+- [ ] Ensure Mollie and Brevo are functional. Brevo is done (live NL newsletter sign-up tested 2026-12-15); Mollie is still untested
 - [ ] Go through the payment flow together
 - [ ] Link it to the Google Drive process
 - [ ] Youtube kanaal aanmaken met nieuwe 
@@ -25,26 +25,34 @@
 
 ### Accounts & access needed for go-live
 - [ ] Mollie: account under the organisation, live API key and website profile approved
-- [ ] Brevo: account, verified sender domain for `info@insightseminars.be`, NL/EN newsletter lists and double opt-in templates (IDs for `BREVO_LIST_ID_*` / `BREVO_DOI_TEMPLATE_ID_*`)
-- [ ] Google: service account with access to the registrations sheet (`GOOGLE_SHEET_ID`)
-- [ ] Confirm the addresses for sending, notifications and invoices (`EMAIL_FROM`, `NOTIFY_EMAIL`, `INVOICE_EMAIL`). They currently all default to `info@insightseminars.be`.
-- [ ] Choose a payment mode for launch: `mollie` or `bank_transfer` (`PAYMENT_MODE`). Also confirm the IBAN and account holder, and the 7-day payment deadline for bank transfers.
+- [x] Brevo: account, verified sender domain, NL/EN/FR newsletter lists and double opt-in templates (IDs for `BREVO_LIST_ID_*` / `BREVO_DOI_TEMPLATE_ID_*`). Done 2026-12-15: account "Insight Seminars Belgium", domain insightseminars.be authenticated, senders team@ and newsletter@, lists NL=3/EN=4/FR=5, DOI templates NL=1/EN=2/FR=3
+- [ ] Google: service account with access to the registrations sheet (`GOOGLE_SHEET_ID`). The three `GOOGLE_*` vars are set in Vercel production; still to prove with one test registration
+- [ ] Confirm the addresses for notifications and invoices (`NOTIFY_EMAIL`, `INVOICE_EMAIL`). `EMAIL_FROM` is set to team@insightseminars.be; the other two still default to `info@insightseminars.be`, which is also shown in the footer and error messages. Check that info@ actually receives mail, or point them at team@
+- [ ] Choose a payment mode for launch: `mollie` or `bank_transfer` (`PAYMENT_MODE`, already set in Vercel production). Also confirm the IBAN and account holder, and the 7-day payment deadline for bank transfers.
 - [ ] Sanity plan: decide whether to upgrade so "Vertaal velden" (AI Assist) works, or have the client translate by hand
 
 ## Pre-launch checklist
 
 ### Code fixes
-- [ ] Fail loudly in production when Sheets, Mollie or Brevo keys are missing. Today a registration is silently dropped (the visitor still sees success) and the full row, including personal data, is written to the server log (`lib/integrations/sheets.ts`).
-- [ ] Surface Brevo send failures (`lib/integrations/brevo.ts:59`). They are only logged now, so:
+- [x] Fail loudly in production when Sheets, Mollie or Brevo keys are missing. Done: on the live deployment a missing Sheets config now throws (the visitor sees an error), missing keys log as errors, and row contents are no longer logged. Today a registration is silently dropped (the visitor still sees success) and the full row, including personal data, is written to the server log (`lib/integrations/sheets.ts`).
+- [x] Surface Brevo send failures (`lib/integrations/brevo.ts`). Done: `sendEmail` returns whether Brevo accepted the email; the webhook only stamps after a successful send (else 500 so Mollie retries), the cron only clears the box after a successful send, and the contact form shows an error instead of a false success. They are only logged now, so:
   - the Mollie webhook stamps `bevestiging_verstuurd_op` before the confirmation is actually sent
   - the pay-link cron clears `stuur_betaallink` even when the email failed
-- [ ] Pay-link cron: one failing row aborts the whole run; continue with the remaining rows and report the failures
+- [x] Pay-link cron: one failing row aborts the whole run; continue with the remaining rows and report the failures
 - [ ] (Low) Mollie webhook: guard against two concurrent "paid" callbacks sending the confirmation twice
-- [ ] Cleanup: remove stale "Prompt N" comments (e.g. `components/register/steps.tsx:193`) and the `[v0]` log prefixes
+- [x] Cleanup: remove stale "Prompt N" comments (e.g. `components/register/steps.tsx:193`) and the `[v0]` log prefixes
 
 ### Vercel / Sanity setup
-- [ ] Set all integration env vars in Vercel production (`MOLLIE_API_KEY`, `PAYMENT_LINK_SECRET`, `GOOGLE_*`, `BREVO_*`, `PAYMENT_MODE`, `NEXT_PUBLIC_SITE_URL`)
-- [ ] Set `CRON_SECRET` in Vercel, otherwise the daily pay-link cron is always rejected
-- [ ] Set `SANITY_REVALIDATE_SECRET` in Vercel and add the matching webhook in Sanity (→ `/api/revalidate`), so Studio changes show instantly instead of after up to 60 s
-- [ ] Register the Mollie webhook URL for production (`/api/mollie/webhook`) and run one live test payment end to end
+- [x] Set all integration env vars in Vercel production (`MOLLIE_API_KEY`, `PAYMENT_LINK_SECRET`, `GOOGLE_*`, `BREVO_*`, `EMAIL_FROM`, `PAYMENT_MODE`, `NEXT_PUBLIC_SITE_URL`). On 2026-12-15 `PAYMENT_LINK_SECRET` was added and `NEXT_PUBLIC_SITE_URL` changed from the vercel.app address to `https://www.insightseminars.be`
+- [x] Set `CRON_SECRET` in Vercel, otherwise the daily pay-link cron is always rejected (set 2026-12-15)
+- [ ] Set `SANITY_REVALIDATE_SECRET` in Vercel and add the matching webhook in Sanity (→ `/api/revalidate`), so Studio changes show instantly instead of after up to 60 s. The secret is set in Vercel; the Sanity webhook is not checked yet
+- [ ] Run one live Mollie test payment end to end. The webhook URL needs no registration in Mollie: the code sends it with every payment (`lib/integrations/mollie.ts`)
 - [ ] Check that the registrations sheet has the expected header row (columns are mapped by header name)
+
+## Found in the review of 2026-12-15
+
+- [ ] Delete the old `BREVO_API_KEY` rows in Vercel (production, preview, development). The site now reads `BREVO_API_KEY_INSIGHT_SEMINARS` first
+- [ ] Edit the French text that is already in Sanity Studio (the repo fixes in PR 30 only changed the seed)
+- [ ] 36 seed fields in `lib/content/mock.ts` had no English, so the live English FAQ and programme pages showed Dutch. English is now in the seed; run `pnpm migrate:en` once (needs `SANITY_API_WRITE_TOKEN`) to copy it into Sanity
+- [ ] Brevo rejects API calls from Vercel unless its authorised-IPs check stays off (Vercel IPs aren't static). Keep it off, or route through a fixed IP
+

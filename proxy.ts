@@ -9,6 +9,6 @@ export default createMiddleware(routing)
 
 export const config = {
   // Skip API, embedded Studio, Next internals, Vercel internals and any file
-  // with an extension (brief Prompt 1 §2).
+  // with an extension (brief §2).
   matcher: '/((?!api|studio|_next|_vercel|.*\\..*).*)',
 }

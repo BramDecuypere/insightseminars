@@ -108,7 +108,7 @@ export async function runInfoSessionSignup(payload: {
 
     return { ok: true, redirect: `/${locale}/register/confirmation?ref=${registrationId}&state=info` }
   } catch (err) {
-    console.error('[v0] infoSessionSignup failed:', err)
+    console.error('[info-session] signup failed:', err)
     return { ok: false, error: 'generic' }
   }
 }
