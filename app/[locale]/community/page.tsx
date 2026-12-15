@@ -177,8 +177,38 @@ export default async function CommunityPage({ params }: Props) {
         </div>
       </section>
 
+      {/* Volunteers */}
+      <section id="volunteers" className="scroll-mt-24 bg-mist">
+        <div className="container-site section-y">
+          <div className="mx-auto max-w-2xl">
+            <h2 className="type-h2 text-inkt text-balance">{pick(page.volunteers.heading, l)}</h2>
+            <p className="type-body mt-5 text-inkt">{pick(page.volunteers.body, l)}</p>
+          </div>
+
+          {page.volunteers.roles.length > 0 ? (
+            <ul className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
+              {page.volunteers.roles.map((role, i) => (
+                <li key={i} className="rounded-panel border border-lijn bg-papier p-6">
+                  <h3 className="type-h3 text-inkt text-balance">{pick(role.title, l)}</h3>
+                  <p className="type-body mt-3 text-leisteen">{pick(role.text, l)}</p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          <div className="mx-auto mt-10 max-w-2xl">
+            <Link
+              href={{ pathname: '/contact', query: { subject: 'volunteer' } }}
+              className={cn(buttonVariants({ variant: 'primary' }), 'inline-flex')}
+            >
+              {pick(page.volunteers.ctaLabel, l)}
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* International */}
-      <section className="bg-mist">
+      <section className="bg-papier">
         <div className="container-site section-y">
           <div className="mx-auto max-w-2xl">
             <h2 className="type-h2 text-inkt text-balance">{pick(page.international.heading, l)}</h2>

@@ -349,10 +349,20 @@ export interface CommunityBlock {
   testimonials: Testimonial[]
 }
 
+/** "Become a volunteer" block on the Community page; the button opens the contact form. */
+export interface CommunityVolunteers {
+  heading: LocaleString
+  body: LocaleText
+  /** Ways to help, shown as short cards. */
+  roles: { title: LocaleString; text: LocaleText }[]
+  ctaLabel: LocaleString
+}
+
 export interface CommunityPage {
   hero: { title: LocaleString; lead: LocaleText }
   image?: ImageAsset
   belgium: CommunityBlock
+  volunteers: CommunityVolunteers
   international: CommunityBlock & { calendarCta: LocaleString }
   internationalLinks: InternationalLink[]
   seo: { title: LocaleString; description: LocaleString }

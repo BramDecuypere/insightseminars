@@ -816,6 +816,41 @@ export const communityPage: CommunityPage = {
     photos: [],
     testimonials: [],
   },
+  volunteers: {
+    heading: { nl: 'Word vrijwilliger', en: 'Become a volunteer', fr: 'Deviens bénévole' },
+    body: {
+      nl: 'Insight in België draait op vrijwilligers. Wie zelf een seminar volgde, weet hoeveel een warm en goed voorbereid team betekent. Heb je een seminar gevolgd en wil je iets teruggeven? Dan ben je van harte welkom, ook als je maar af en toe tijd hebt.',
+      en: 'Insight in Belgium runs on volunteers. Anyone who has done a seminar knows how much a warm, well-prepared team matters. Have you done a seminar and would you like to give something back? You are very welcome, even if you only have time now and then.',
+      fr: 'En Belgique, Insight fonctionne grâce aux bénévoles. Si tu as suivi un séminaire, tu sais à quel point une équipe chaleureuse et bien préparée fait la différence. Tu as suivi un séminaire et tu as envie de donner quelque chose en retour ? Tu es le ou la bienvenue, même si tu n’as du temps que de temps en temps.',
+    },
+    roles: [
+      {
+        title: { nl: 'Tijdens een seminar', en: 'During a seminar', fr: 'Pendant un séminaire' },
+        text: {
+          nl: 'Je ondersteunt de facilitator in de zaal, onthaalt deelnemers en zorgt mee voor een veilige sfeer.',
+          en: 'You support the facilitator in the room, welcome participants and help create a safe atmosphere.',
+          fr: 'Tu soutiens l’animateur ou l’animatrice dans la salle, tu accueilles les participants et tu contribues à un climat de confiance et de sécurité.',
+        },
+      },
+      {
+        title: { nl: 'Bij Tiener Insight', en: 'At Teen Insight', fr: 'À Teen Insight' },
+        text: {
+          nl: 'Als volwassen vrijwilliger begeleid je mee de tieners tijdens hun seminar.',
+          en: 'As an adult volunteer, you help supervise the teenagers during their seminar.',
+          fr: 'En tant que bénévole adulte, tu aides à accompagner les ados pendant leur séminaire.',
+        },
+      },
+      {
+        title: { nl: 'Achter de schermen', en: 'Behind the scenes', fr: 'En coulisses' },
+        text: {
+          nl: 'Je helpt met de praktische organisatie, infosessies, administratie of communicatie.',
+          en: 'You help with the practical organisation, info sessions, administration or communication.',
+          fr: 'Tu donnes un coup de main pour l’organisation pratique, les séances d’info, l’administration ou la communication.',
+        },
+      },
+    ],
+    ctaLabel: { nl: 'Ik wil meehelpen', en: 'I’d like to help', fr: 'Je veux aider' },
+  },
   international: {
     heading: { nl: 'Internationaal', en: 'International', fr: 'International' },
     body: {
