@@ -78,7 +78,7 @@ export const venues: Venue[] = [
 ]
 
 export const facilitators: Facilitator[] = [
-  { _id: 'fac-ruth', name: 'Ruth Rochelle', slug: 'ruth-rochelle', role: { nl: 'Facilitator', en: 'Facilitator', fr: 'Animateur' } },
+  { _id: 'fac-ruth', name: 'Ruth Rochelle', slug: 'ruth-rochelle', role: { nl: 'Facilitator', en: 'Facilitator', fr: 'Animatrice' } },
   { _id: 'fac-mike', name: 'Mike Connor', slug: 'mike-connor', role: { nl: 'Facilitator', en: 'Facilitator', fr: 'Animateur' } },
   { _id: 'fac-david', name: 'David Raynr', slug: 'david-raynr', role: { nl: 'Facilitator', en: 'Facilitator', fr: 'Animateur' } },
 ]
@@ -96,7 +96,7 @@ export const team: TeamMember[] = [
     bio: {
       nl: ['In mijn professionele leven hou ik me bezig als actrice, dramadocent en theatercoach. Tot op de dag van vandaag word ik warm en vrolijk bij de herinnering aan mijn allereerste Insight in 1994. Ik ben ervan overtuigd dat de talrijke inzichten die Insight mij bood in mijn eigen patronen, mijn valkuilen, maar ook in mijn persoonlijke waardes en kwaliteiten, mijn leven ontzettend veel rijker en bewuster heeft gemaakt. Zulke leerrijke en hartverwarmende ervaring wil ik iedereen toewensen. Het is dan ook daarom dat ik niet heb getwijfeld om als vrijwilliger mee te werken aan een herstart voor vzw Insight in België.'],
       en: ['In my professional life I work as an actress, drama teacher and theatre coach. To this day I feel warm and happy remembering my very first Insight in 1994. I am convinced that the many insights Insight gave me into my own patterns and pitfalls, but also into my personal values and qualities, have made my life so much richer and more conscious. I wish everyone such an enriching, heartwarming experience. That is why I didn’t hesitate to volunteer for the relaunch of vzw Insight in Belgium.'],
-      fr: ['Dans ma vie professionnelle, je suis actrice, professeure d’art dramatique et coach de théâtre. Aujourd’hui encore, je me sens émue et joyeuse en repensant à mon tout premier Insight, en 1994. Je suis convaincue que les nombreuses prises de conscience qu’Insight m’a apportées sur mes propres schémas et pièges, mais aussi sur mes valeurs et qualités personnelles, ont rendu ma vie infiniment plus riche et plus consciente. Je souhaite à chacun une expérience aussi enrichissante et chaleureuse. C’est pourquoi je n’ai pas hésité à m’engager comme bénévole dans la relance de l’asbl Insight en Belgique.'],
+      fr: ['Dans ma vie professionnelle, je suis actrice, professeure d’art dramatique et coach de théâtre. Aujourd’hui encore, le souvenir de mon tout premier Insight, en 1994, me remplit de chaleur et de joie. Je suis convaincue que les nombreuses prises de conscience qu’Insight m’a apportées sur mes propres schémas, mes pièges, mais aussi sur mes valeurs et mes qualités, ont rendu ma vie infiniment plus riche et plus consciente. Je souhaite à tout le monde de vivre une expérience aussi riche et aussi chaleureuse. C’est pourquoi je n’ai pas hésité à m’engager comme bénévole dans la relance de l’asbl Insight en Belgique.'],
     },
   },
   {
@@ -115,7 +115,7 @@ export const team: TeamMember[] = [
     bio: {
       nl: ['Ik ben opgeleid als dramaturg (KUL 1986), maar was naast mijn tv-werk als actrice (o.a. Wittekerke, Familie, coach voor Idool en X-factor) voornamelijk werkzaam in de musicalsector (Koninklijk Ballet van Vlaanderen, Stage Entertainment, Music Hall, …). Sinds 2013 ben ik opleidingshoofd van de Musicalafdeling van het Koninklijk Conservatorium Brussel, en pik ik sporadisch nog een rolletje mee, omdat het leven op, voor, achter en naast het podium een waar feest is. Ik ben een Insight 1, 2 en 3 – grad en assisteerde bij meerdere seminaries. Insight heeft me geleerd om thuis te komen bij mezelf. De inzichten die ik tijdens de seminaries verworven heb, helpen me nog dagelijks om prioriteiten te stellen, in het ‘nu’ te leven, en met focus en daadkracht te werken aan het realiseren van mijn dromen. Ook genieten en niks doen is dik oké.'],
       en: ['I trained as a dramaturge (KU Leuven, 1986), but alongside TV work as an actress (including Wittekerke, Familie, coaching Idool and X Factor) I mainly worked in musical theatre (Royal Ballet of Flanders, Stage Entertainment, Music Hall, …). Since 2013 I’ve headed the Musical Theatre department at the Royal Conservatory of Brussels, and I still take the odd role, because life on, in front of, behind and beside the stage is a true celebration. I’m an Insight 1, 2 and 3 graduate and have assisted at several seminars. Insight taught me to come home to myself. What I learned there still helps me daily to set priorities, live in the ‘now’, and work with focus and drive toward my dreams. Enjoying life and doing nothing is perfectly fine too.'],
-      fr: ['J’ai été formée comme dramaturge (KU Leuven, 1986), mais à côté de mon travail d’actrice à la télévision (notamment Wittekerke, Familie, coach pour Idool et X Factor), j’ai surtout travaillé dans le secteur de la comédie musicale (Ballet royal de Flandre, Stage Entertainment, Music Hall, …). Depuis 2013, je dirige la section Comédie musicale du Conservatoire royal de Bruxelles, et j’accepte encore de temps en temps un petit rôle, parce que la vie sur, devant, derrière et à côté de la scène est une vraie fête. J’ai suivi Insight 1, 2 et 3 et j’ai assisté à plusieurs séminaires. Insight m’a appris à revenir chez moi, en moi-même. Ce que j’ai découvert pendant les séminaires m’aide encore chaque jour à fixer mes priorités, à vivre dans le « maintenant » et à travailler avec concentration et détermination à la réalisation de mes rêves. Profiter de la vie et ne rien faire, c’est très bien aussi.'],
+      fr: ['J’ai une formation de dramaturge (KU Leuven, 1986), mais à côté de mon travail d’actrice à la télévision (notamment Wittekerke, Familie, coach pour Idool et X Factor), j’ai surtout travaillé dans le secteur de la comédie musicale (Ballet royal de Flandre, Stage Entertainment, Music Hall…). Depuis 2013, je dirige la section Comédie musicale du Conservatoire royal de Bruxelles, et j’accepte encore de temps en temps un petit rôle, parce que la vie sur, devant, derrière et à côté de la scène est une vraie fête. J’ai suivi Insight 1, 2 et 3, et j’ai fait partie de l’équipe d’assistance de plusieurs séminaires. Insight m’a appris à revenir à moi-même. Ce que j’ai découvert pendant les séminaires m’aide encore chaque jour à fixer mes priorités, à vivre dans le « maintenant » et à réaliser mes rêves avec concentration et détermination. Profiter de la vie et ne rien faire, c’est tout à fait permis aussi.'],
     },
   },
   {
@@ -130,7 +130,7 @@ export const team: TeamMember[] = [
     bio: {
       nl: ['Ik heb 2 grote carrières/dromen mogen hebben, eerst 16 jaar als professioneel danser in vele musicals, tv-shows en revues in binnen- en buitenland. Sinds 2001 werk ik als trainer – coach – keynote speaker in de bedrijfswereld, waar ik elke dag mensen mag inspireren, uitdagen, bewust maken en laten groeien, en dit op 4 continenten. Insight heeft daar een grote rol in gespeeld om deze beide dromen toe te laten, uit te bouwen en van te genieten. Ik heb Insight 1, 2, 3, 4, Gift of the Heart en Leadership gedaan. Tussen 1995 en 2000 was ik ook city director voor Insight Benelux en organiseerde ik samen met een team jaarlijks verschillende Insight seminars. Het is met heel veel dankbaarheid en passie dat ik mee Insight in België op de kaart help zetten, om hier mensen terug naar hun hart, hun dromen en hun passie te helpen evolueren.'],
       en: ['I’ve been lucky enough to have 2 big careers/dreams: first 16 years as a professional dancer in many musicals, TV shows and revues at home and abroad. Since 2001 I’ve worked as a trainer – coach – keynote speaker in the corporate world, where every day, on 4 continents, I get to inspire, challenge and grow people. Insight played a big role in allowing, building and enjoying both of those dreams. I’ve done Insight 1, 2, 3, 4, Gift of the Heart and Leadership. Between 1995 and 2000 I was also city director for Insight Benelux, organising several Insight seminars a year together with a team. It’s with great gratitude and passion that I help put Insight Belgium back on the map, helping people here evolve back toward their heart, their dreams and their passion.'],
-      fr: ['J’ai eu la chance de vivre deux grandes carrières, deux grands rêves : d’abord 16 ans comme danseur professionnel dans de nombreuses comédies musicales, émissions de télévision et revues, en Belgique et à l’étranger. Depuis 2001, je travaille comme formateur – coach – conférencier dans le monde de l’entreprise, où chaque jour, sur 4 continents, j’ai le privilège d’inspirer, de challenger, de sensibiliser et de faire grandir les gens. Insight a joué un grand rôle pour que je puisse accueillir, construire et savourer ces deux rêves. J’ai suivi Insight 1, 2, 3, 4, Gift of the Heart et Leadership. Entre 1995 et 2000, j’ai aussi été city director pour Insight Benelux et j’organisais chaque année, avec une équipe, plusieurs séminaires Insight. C’est avec beaucoup de gratitude et de passion que j’aide à remettre Insight sur la carte en Belgique, pour aider les gens d’ici à revenir vers leur cœur, leurs rêves et leur passion.'],
+      fr: ['J’ai eu la chance de vivre deux grandes carrières, deux grands rêves : d’abord 16 ans comme danseur professionnel dans de nombreuses comédies musicales, émissions de télévision et revues, en Belgique et à l’étranger. Depuis 2001, je travaille comme formateur – coach – conférencier dans le monde de l’entreprise, où chaque jour, sur 4 continents, j’ai le privilège d’inspirer les gens, de les mettre au défi, de les éveiller et de les faire grandir. Insight a joué un grand rôle pour me permettre de vivre ces deux rêves, de les développer et d’en profiter. J’ai suivi Insight 1, 2, 3, 4, Gift of the Heart et Leadership. Entre 1995 et 2000, j’ai aussi été city director pour Insight Benelux et j’organisais chaque année, avec une équipe, plusieurs séminaires Insight. C’est avec beaucoup de gratitude et de passion que j’aide à faire revivre Insight en Belgique, pour aider les gens d’ici à revenir à leur cœur, à leurs rêves et à leur passion.'],
     },
   },
 ]
@@ -183,13 +183,13 @@ export const programs: Program[] = [
     pathText: {
       nl: 'Drie dagen om helder te krijgen wat je wil en jezelf meer te vertrouwen.',
       en: 'Three days to get clear on what you want and to trust yourself more.',
-      fr: 'Trois jours pour voir clairement ce que tu veux et te faire davantage confiance.',
+      fr: 'Trois jours pour y voir clair dans ce que tu veux et te faire davantage confiance.',
     },
     outcomes: [
-      { nl: 'Helder krijgen wat je wil, en hoe je intenties je daarbij helpen', en: 'Getting clear on what you want, and how your intentions help you', fr: 'Voir clairement ce que tu veux, et comment tes intentions t’y aident' },
+      { nl: 'Helder krijgen wat je wil, en hoe je intenties je daarbij helpen', en: 'Getting clear on what you want, and how your intentions help you', fr: 'Y voir clair dans ce que tu veux, et voir comment tes intentions t’y aident' },
       { nl: 'Jezelf meer vertrouwen, waarderen en steunen', en: 'Trusting, valuing and supporting yourself more', fr: 'Te faire davantage confiance, t’apprécier et te soutenir' },
       { nl: 'Feedback geven en ontvangen zonder in de verdediging te gaan', en: 'Giving and receiving feedback without getting defensive', fr: 'Donner et recevoir du feedback sans te mettre sur la défensive' },
-      { nl: 'Vergeving gebruiken om oude pijn los te laten', en: 'Using forgiveness to let go of old pain', fr: 'Utiliser le pardon pour lâcher d’anciennes blessures' },
+      { nl: 'Vergeving gebruiken om oude pijn los te laten', en: 'Using forgiveness to let go of old pain', fr: 'Te servir du pardon pour te libérer d’anciennes blessures' },
       { nl: 'Keuzes maken die kloppen met wat je diep vanbinnen weet', en: 'Making choices that match what you know deep down', fr: 'Faire des choix en accord avec ce que tu sais au plus profond de toi' },
     ],
     howItWorks: {
@@ -198,19 +198,19 @@ export const programs: Program[] = [
         'Een team van ervaren vrijwilligers zorgt ervoor dat alles vlot en veilig verloopt.',
       ],
       fr: [
-        'Tu travailles en grand groupe, en petits groupes et avec un partenaire. L’animateur donne de courtes introductions, puis tu te mets toi-même au travail.',
-        'Une équipe de bénévoles expérimentés veille à ce que tout se déroule de manière fluide et sûre.',
+        'Tu travailles en grand groupe, en petits groupes et avec un partenaire. L’animateur ou l’animatrice fait de courtes introductions, puis c’est à toi de jouer.',
+        'Une équipe de bénévoles expérimentés veille à ce que tout se passe bien, en toute sécurité.',
       ],
     },
     forWhom: {
       nl: ['Voor iedereen vanaf 18 jaar. Je hebt geen voorkennis nodig. Ben je jonger? Bekijk dan Tiener Insight.'],
-      fr: ['Pour toute personne à partir de 18 ans. Aucune connaissance préalable n’est nécessaire. Tu es plus jeune ? Découvre alors Teen Insight.'],
+      fr: ['Pour tout le monde à partir de 18 ans. Pas besoin de connaissances préalables. Tu es plus jeune ? Découvre alors Teen Insight.'],
     },
     expectations: [
       { title: { nl: 'Intensief', en: 'Intensive', fr: 'Intensif' }, text: { nl: 'Drie lange dagen, met voldoende pauzes.', en: 'Three long days, with plenty of breaks.', fr: 'Trois longues journées, avec suffisamment de pauses.' } },
       { title: { nl: 'In groep en met een partner', en: 'In a group and with a partner', fr: 'En groupe et avec un partenaire' }, text: { nl: 'Je werkt afwisselend in de grote groep, in kleine groepjes en met één andere deelnemer.', en: 'You work in turns in the large group, in small groups and with one other participant.', fr: 'Tu travailles tour à tour en grand groupe, en petits groupes et avec un autre participant.' } },
-      { title: { nl: 'Begeleid', en: 'Guided', fr: 'Accompagné' }, text: { nl: 'Een ervaren facilitator en een team van vrijwilligers zorgen voor een veilige sfeer.', en: 'An experienced facilitator and a team of volunteers create a safe atmosphere.', fr: 'Un animateur expérimenté et une équipe de bénévoles créent une atmosphère sûre.' } },
-      { title: { nl: 'Geen voorkennis nodig', en: 'No prior experience needed', fr: 'Aucune connaissance préalable' }, text: { nl: 'Je komt zoals je bent.', en: 'You come as you are.', fr: 'Tu viens comme tu es.' } },
+      { title: { nl: 'Begeleid', en: 'Guided', fr: 'Accompagné' }, text: { nl: 'Een ervaren facilitator en een team van vrijwilligers zorgen voor een veilige sfeer.', en: 'An experienced facilitator and a team of volunteers create a safe atmosphere.', fr: 'Un animateur ou une animatrice d’expérience et une équipe de bénévoles créent un climat de confiance et de sécurité.' } },
+      { title: { nl: 'Geen voorkennis nodig', en: 'No prior experience needed', fr: 'Pas de prérequis' }, text: { nl: 'Je komt zoals je bent.', en: 'You come as you are.', fr: 'Tu viens comme tu es.' } },
     ],
     heroImage: {
       src: '/images/seminar-room.png',
@@ -218,7 +218,7 @@ export const programs: Program[] = [
     },
     gallery: adultGallery,
     seo: {
-      title: { nl: 'Insight I — training voor persoonlijke groei in Antwerpen', en: 'Insight I — personal growth training in Antwerp', fr: 'Insight I — formation de développement personnel à Anvers' },
+      title: { nl: 'Insight I — training voor persoonlijke groei in Antwerpen', en: 'Insight I — personal growth training in Antwerp', fr: 'Insight I — formation en développement personnel à Anvers' },
       description: { nl: 'Een interactief seminar van drie dagen om te ontdekken wat je echt wil.', en: 'An interactive three-day seminar to discover what you really want.', fr: 'Un séminaire interactif de trois jours pour découvrir ce que tu veux vraiment.' },
     },
   },
@@ -259,14 +259,14 @@ export const programs: Program[] = [
         'Je krijgt praktische tools mee die je ook na het seminar blijft gebruiken.',
       ],
       fr: [
-        'Insight II prolonge ce que tu as découvert dans Insight I. En cinq jours, il y a de la place pour aller plus en profondeur et vraiment pratiquer de nouveaux comportements.',
-        'Tu repars avec des outils pratiques que tu continues à utiliser après le séminaire.',
+        'Insight II s’appuie sur ce que tu as découvert pendant Insight I. En cinq jours, tu as le temps d’aller plus en profondeur et de t’exercer vraiment à de nouveaux comportements.',
+        'Tu repars avec des outils pratiques que tu continueras à utiliser après le séminaire.',
       ],
     },
     forWhom: { nl: ['Voor wie Insight I volgde, in België of elders.'], fr: ['Pour celles et ceux qui ont suivi Insight I, en Belgique ou ailleurs.'] },
     gallery: adultGallery,
     seo: {
-      title: { nl: 'Insight II — persoonlijke ontwikkeling training in Antwerpen', en: 'Insight II — personal development training in Antwerp', fr: 'Insight II — formation de développement personnel à Anvers' },
+      title: { nl: 'Insight II — persoonlijke ontwikkeling training in Antwerpen', en: 'Insight II — personal development training in Antwerp', fr: 'Insight II — formation en développement personnel à Anvers' },
       description: { nl: 'Vijf dagen om los te laten wat je tegenhoudt en voluit te kiezen voor wie je bent.', en: 'Five days to let go of what holds you back and fully choose who you are.', fr: 'Cinq jours pour lâcher ce qui te retient et choisir pleinement qui tu es.' },
     },
   },
@@ -285,7 +285,7 @@ export const programs: Program[] = [
     lead: {
       nl: 'Een seminar in retraitevorm dat voortbouwt op Insight I en II. Je leert telkens terug te keren naar je eigen centrum, ook als het leven druk wordt.',
       en: 'A retreat-style seminar that builds on Insight I and II. You learn to keep returning to your own centre, even when life gets busy.',
-      fr: 'Un séminaire sous forme de retraite qui prolonge Insight I et II. Tu apprends à revenir à chaque fois à ton propre centre, même quand la vie devient intense.',
+      fr: 'Un séminaire sous forme de retraite qui s’appuie sur Insight I et II. Tu apprends à revenir chaque fois à ton propre centre, même quand la vie s’emballe.',
     },
     pathText: {
       nl: 'Een retraite om te verankeren wat je in Insight I en II ontdekte.',
@@ -295,19 +295,19 @@ export const programs: Program[] = [
     outcomes: [
       { nl: 'Verankeren wat je in Insight I en II ontdekte', en: 'Anchoring what you discovered in Insight I and II', fr: 'Ancrer ce que tu as découvert dans Insight I et II' },
       { nl: 'Stilte en reflectie een vaste plek geven', en: 'Giving silence and reflection a lasting place', fr: 'Donner au silence et à la réflexion une place durable' },
-      { nl: 'In je kracht blijven, ook onder druk', en: 'Staying in your strength, even under pressure', fr: 'Rester dans ta force, même sous pression' },
+      { nl: 'In je kracht blijven, ook onder druk', en: 'Staying in your strength, even under pressure', fr: 'Garder ta force intérieure, même sous pression' },
       { nl: 'Met meer mildheid naar jezelf en anderen kijken', en: 'Looking at yourself and others with more gentleness', fr: 'Poser un regard plus doux sur toi-même et sur les autres' },
     ],
     howItWorks: {
       nl: ['Insight III vindt plaats in een rustige omgeving, weg van de dagelijkse drukte. Oefeningen, stilte en ontmoeting wisselen elkaar af.'],
-      fr: ['Insight III se déroule dans un cadre calme, loin de l’agitation quotidienne. Exercices, silence et rencontres s’y succèdent.'],
+      fr: ['Insight III se déroule dans un cadre calme, loin de l’agitation quotidienne. Exercices, moments de silence et rencontres y alternent.'],
     },
     forWhom: { nl: ['Voor wie Insight II volgde.'], fr: ['Pour celles et ceux qui ont suivi Insight II.'] },
     nextDateNote: { nl: 'Nieuwe data volgen binnenkort.', en: 'New dates will follow soon.', fr: 'De nouvelles dates suivront bientôt.' },
     gallery: adultGallery,
     seo: {
       title: { nl: 'Insight III — retraite voor persoonlijke groei', en: 'Insight III — retreat for personal growth', fr: 'Insight III — retraite de développement personnel' },
-      description: { nl: 'Een seminar in retraitevorm dat voortbouwt op Insight I en II.', en: 'A retreat-style seminar that builds on Insight I and II.', fr: 'Un séminaire sous forme de retraite qui prolonge Insight I et II.' },
+      description: { nl: 'Een seminar in retraitevorm dat voortbouwt op Insight I en II.', en: 'A retreat-style seminar that builds on Insight I and II.', fr: 'Un séminaire sous forme de retraite qui s’appuie sur Insight I et II.' },
     },
   },
   {
@@ -326,7 +326,7 @@ export const programs: Program[] = [
     lead: {
       nl: 'Drie en een halve dag waarin jongeren van 14 tot 19 jaar bouwen aan zelfvertrouwen, beter leren communiceren en hun talenten ontdekken, in een veilige en begeleide groep.',
       en: 'Three and a half days in which young people aged 14 to 19 build self-confidence, learn to communicate better and discover their talents, in a safe and guided group.',
-      fr: 'Trois jours et demi pendant lesquels des jeunes de 14 à 19 ans renforcent leur confiance en eux, apprennent à mieux communiquer et découvrent leurs talents, dans un groupe sûr et accompagné.',
+      fr: 'Trois jours et demi pendant lesquels des jeunes de 14 à 19 ans renforcent leur confiance en eux, apprennent à mieux communiquer et découvrent leurs talents, dans un groupe sûr et encadré.',
     },
     outcomes: [
       { nl: 'Meer zelfvertrouwen en zelfwaardering', en: 'More self-confidence and self-worth', fr: 'Plus de confiance et d’estime de soi' },
@@ -335,7 +335,7 @@ export const programs: Program[] = [
       { nl: 'Omgaan met druk van buitenaf', en: 'Dealing with outside pressure', fr: 'Gérer la pression extérieure' },
     ],
     howItWorks: { nl: [] },
-    forWhom: { nl: ['Voor jongeren van 14 tot 19 jaar. Geen voorkennis nodig. Een ouder of voogd schrijft in en geeft toestemming.'], fr: ['Pour les jeunes de 14 à 19 ans. Aucune connaissance préalable n’est nécessaire. Un parent ou tuteur inscrit le jeune et donne son accord.'] },
+    forWhom: { nl: ['Voor jongeren van 14 tot 19 jaar. Geen voorkennis nodig. Een ouder of voogd schrijft in en geeft toestemming.'], fr: ['Pour les jeunes de 14 à 19 ans. Pas besoin de connaissances préalables. Un parent ou tuteur fait l’inscription et donne son autorisation.'] },
     gallery: teenGallery,
     seo: {
       title: { nl: 'Tiener Insight I — voor jongeren van 14 tot 19 jaar', en: 'Teen Insight I — for young people aged 14 to 19', fr: 'Teen Insight I — pour les jeunes de 14 à 19 ans' },
@@ -352,13 +352,13 @@ export const programs: Program[] = [
     ageMin: 14,
     ageMax: 19,
     title: { nl: 'Tiener Insight II', en: 'Teen Insight II', fr: 'Teen Insight II' },
-    subtitle: { nl: 'Kies voor jezelf', en: 'Choose yourself', fr: 'Choisis-toi' },
+    subtitle: { nl: 'Kies voor jezelf', en: 'Choose yourself', fr: 'Ose te choisir' },
     durationLabel: { nl: '5 dagen', en: '5 days', fr: '5 jours' },
     prerequisites: ['tiener-insight-1'],
     lead: {
       nl: 'Vijf dagen om los te laten wat niet werkt in je leven en te oefenen met nieuwe, betere keuzes, in een veilige en ondersteunende groep.',
       en: 'Five days to let go of what is not working in your life and practise new, better choices, in a safe and supportive group.',
-      fr: 'Cinq jours pour lâcher ce qui ne fonctionne pas dans ta vie et t’exercer à faire de nouveaux et meilleurs choix, dans un groupe sûr et bienveillant.',
+      fr: 'Cinq jours pour lâcher ce qui ne fonctionne pas dans ta vie et t’exercer à faire des choix nouveaux et meilleurs, dans un groupe sûr et bienveillant.',
     },
     outcomes: [
       { nl: 'Oude gewoontes herkennen en loslaten', en: 'Recognising and letting go of old habits', fr: 'Reconnaître et lâcher les vieilles habitudes' },
@@ -370,8 +370,8 @@ export const programs: Program[] = [
     nextDateNote: { nl: 'Verwacht in de zomer van 2028.', en: 'Expected in the summer of 2028.', fr: 'Prévu pour l’été 2028.' },
     gallery: teenGallery,
     seo: {
-      title: { nl: 'Tiener Insight II — kies voor jezelf', en: 'Teen Insight II — choose yourself', fr: 'Teen Insight II — choisis-toi' },
-      description: { nl: 'Vijf dagen om te oefenen met nieuwe, betere keuzes.', en: 'Five days to practise new, better choices.', fr: 'Cinq jours pour t’exercer à faire de nouveaux et meilleurs choix.' },
+      title: { nl: 'Tiener Insight II — kies voor jezelf', en: 'Teen Insight II — choose yourself', fr: 'Teen Insight II — ose te choisir' },
+      description: { nl: 'Vijf dagen om te oefenen met nieuwe, betere keuzes.', en: 'Five days to practise new, better choices.', fr: 'Cinq jours pour t’exercer à faire des choix nouveaux et meilleurs.' },
     },
   },
   {
@@ -384,7 +384,7 @@ export const programs: Program[] = [
     ageMin: 14,
     ageMax: 19,
     title: { nl: 'Tiener Insight III', en: 'Teen Insight III', fr: 'Teen Insight III' },
-    subtitle: { nl: 'Thuiskomen bij jezelf', en: 'Coming home to yourself', fr: 'Revenir à soi' },
+    subtitle: { nl: 'Thuiskomen bij jezelf', en: 'Coming home to yourself', fr: 'Revenir à toi' },
     durationLabel: { nl: '5 dagen', en: '5 days', fr: '5 jours' },
     prerequisites: ['tiener-insight-1', 'tiener-insight-2'],
     lead: {
@@ -395,13 +395,13 @@ export const programs: Program[] = [
     outcomes: [
       { nl: 'Rust vinden, weg van prikkels en verwachtingen', en: 'Finding calm, away from stimuli and expectations', fr: 'Trouver le calme, loin des stimulations et des attentes' },
       { nl: 'Contact maken met wat je echt belangrijk vindt', en: 'Connecting with what really matters to you', fr: 'Entrer en contact avec ce qui compte vraiment pour toi' },
-      { nl: 'Meenemen wat je leerde naar school, thuis en je vrienden', en: 'Taking what you learned to school, home and friends', fr: 'Emporter ce que tu as appris à l’école, à la maison et avec tes amis' },
+      { nl: 'Meenemen wat je leerde naar school, thuis en je vrienden', en: 'Taking what you learned to school, home and friends', fr: 'Mettre en pratique ce que tu as appris, à l’école, à la maison et avec tes amis' },
     ],
     howItWorks: { nl: [] },
     forWhom: { nl: ['Voor wie Tiener Insight I en II volgde.'], fr: ['Pour celles et ceux qui ont suivi Teen Insight I et II.'] },
     gallery: teenGallery,
     seo: {
-      title: { nl: 'Tiener Insight III — thuiskomen bij jezelf', en: 'Teen Insight III — coming home to yourself', fr: 'Teen Insight III — revenir à soi' },
+      title: { nl: 'Tiener Insight III — thuiskomen bij jezelf', en: 'Teen Insight III — coming home to yourself', fr: 'Teen Insight III — revenir à toi' },
       description: { nl: 'Vijf dagen om naar binnen te keren en te verankeren wat je leerde.', en: 'Five days to turn inward and anchor what you learned.', fr: 'Cinq jours pour te tourner vers l’intérieur et ancrer ce que tu as appris.' },
     },
   },
@@ -430,7 +430,7 @@ export const events: InsightEvent[] = [
     priceOptions: [
       { kind: 'earlyBird', label: { nl: 'Vroegboekprijs', en: 'Early-bird price', fr: 'Tarif early bird' }, amount: 775, validUntil: '2026-10-04' },
       { kind: 'regular', label: { nl: 'Standaardprijs', en: 'Standard price', fr: 'Tarif standard' }, amount: 850 },
-      { kind: 'audit', label: { nl: 'Herhaalprijs (audit)', en: 'Audit price (for graduates)', fr: 'Tarif de répétition (audit)' }, amount: 695, requiresGraduate: true },
+      { kind: 'audit', label: { nl: 'Herhaalprijs (audit)', en: 'Audit price (for graduates)', fr: 'Tarif audit (anciens participants)' }, amount: 695, requiresGraduate: true },
     ],
   },
   {
@@ -449,7 +449,7 @@ export const events: InsightEvent[] = [
     priceOptions: [
       { kind: 'earlyBird', label: { nl: 'Vroegboekprijs', en: 'Early-bird price', fr: 'Tarif early bird' }, amount: 475, validUntil: '2027-01-19' },
       { kind: 'regular', label: { nl: 'Standaardprijs', en: 'Standard price', fr: 'Tarif standard' }, amount: 525 },
-      { kind: 'audit', label: { nl: 'Herhaalprijs (audit)', en: 'Audit price (for graduates)', fr: 'Tarif de répétition (audit)' }, amount: 250, requiresGraduate: true },
+      { kind: 'audit', label: { nl: 'Herhaalprijs (audit)', en: 'Audit price (for graduates)', fr: 'Tarif audit (anciens participants)' }, amount: 250, requiresGraduate: true },
     ],
   },
   {
@@ -468,7 +468,7 @@ export const events: InsightEvent[] = [
     priceOptions: [
       { kind: 'earlyBird', label: { nl: 'Vroegboekprijs', en: 'Early-bird price', fr: 'Tarif early bird' }, amount: 475, validUntil: '2027-04-14' },
       { kind: 'regular', label: { nl: 'Standaardprijs', en: 'Standard price', fr: 'Tarif standard' }, amount: 525 },
-      { kind: 'audit', label: { nl: 'Herhaalprijs (audit)', en: 'Audit price (for graduates)', fr: 'Tarif de répétition (audit)' }, amount: 250, requiresGraduate: true },
+      { kind: 'audit', label: { nl: 'Herhaalprijs (audit)', en: 'Audit price (for graduates)', fr: 'Tarif audit (anciens participants)' }, amount: 250, requiresGraduate: true },
     ],
   },
   {
@@ -527,7 +527,7 @@ export const events: InsightEvent[] = [
     registrationStatus: 'open',
     paymentTiming: 'immediate',
     priceOptions: [
-      { kind: 'regular', label: { nl: 'Deelnameprijs', en: 'Participation fee', fr: 'Prix de participation' }, amount: 35 },
+      { kind: 'regular', label: { nl: 'Deelnameprijs', en: 'Participation fee', fr: 'Tarif de participation' }, amount: 35 },
     ],
   },
   {
@@ -556,28 +556,28 @@ export const testimonials: Testimonial[] = []
 
 export const faqs: Faq[] = [
   { _id: 'faq-1', category: 'algemeen', order: 1, question: { nl: 'Wat is Insight precies?', en: 'What exactly is Insight?', fr: 'Qu’est-ce qu’Insight exactement ?' }, answer: { nl: ['Insight is een reeks ervaringsgerichte seminars rond persoonlijke groei, georganiseerd door een educatieve organisatie zonder winstoogmerk. Je leert niet alleen uit presentaties, maar vooral door te doen: oefeningen, gesprekken en reflectie.'], fr: ['Insight est une série de séminaires expérientiels de développement personnel, organisés par une organisation éducative sans but lucratif. Tu n’apprends pas seulement grâce à des présentations, mais surtout en faisant : exercices, échanges et réflexion.'] } },
-  { _id: 'faq-2', category: 'algemeen', order: 2, question: { nl: 'Is Insight een vorm van therapie?', en: 'Is Insight a form of therapy?', fr: 'Insight est-il une forme de thérapie ?' }, answer: { nl: ['Nee. Insight is een educatief programma en vervangt geen professionele hulp. Ben je in behandeling, of twijfel je of een seminar nu goed voor je is? Overleg dan eerst met je arts of therapeut, en neem gerust contact met ons op.'], fr: ['Non. Insight est un programme éducatif et ne remplace pas une aide professionnelle. Tu suis un traitement, ou tu te demandes si un séminaire te convient en ce moment ? Parles-en d’abord à ton médecin ou à ton thérapeute, et n’hésite pas à nous contacter.'] } },
-  { _id: 'faq-3', category: 'algemeen', order: 3, question: { nl: 'Heeft Insight een religieuze achtergrond?', en: 'Does Insight have a religious background?', fr: 'Insight a-t-il une origine religieuse ?' }, answer: { nl: ['Nee. Insight onderwijst geen geloof of levensbeschouwing. Je test zelf wat voor jou werkt en neemt mee wat bij je past.'], fr: ['Non. Insight n’enseigne aucune croyance ni conviction philosophique. Tu testes toi-même ce qui fonctionne pour toi et tu gardes ce qui te convient.'] } },
+  { _id: 'faq-2', category: 'algemeen', order: 2, question: { nl: 'Is Insight een vorm van therapie?', en: 'Is Insight a form of therapy?', fr: 'Insight, est-ce une forme de thérapie ?' }, answer: { nl: ['Nee. Insight is een educatief programma en vervangt geen professionele hulp. Ben je in behandeling, of twijfel je of een seminar nu goed voor je is? Overleg dan eerst met je arts of therapeut, en neem gerust contact met ons op.'], fr: ['Non. Insight est un programme éducatif et ne remplace pas une aide professionnelle. Tu suis un traitement, ou tu te demandes si un séminaire te convient en ce moment ? Parles-en d’abord à ton médecin ou à ton thérapeute, et n’hésite pas à nous contacter.'] } },
+  { _id: 'faq-3', category: 'algemeen', order: 3, question: { nl: 'Heeft Insight een religieuze achtergrond?', en: 'Does Insight have a religious background?', fr: 'Insight a-t-il une dimension religieuse ?' }, answer: { nl: ['Nee. Insight onderwijst geen geloof of levensbeschouwing. Je test zelf wat voor jou werkt en neemt mee wat bij je past.'], fr: ['Non. Insight n’enseigne aucune croyance ni conviction philosophique. Tu testes toi-même ce qui fonctionne pour toi et tu gardes ce qui te convient.'] } },
   { _id: 'faq-4', category: 'algemeen', order: 4, question: { nl: 'Voor wie is Insight I bedoeld?', en: 'Who is Insight I for?', fr: 'À qui s’adresse Insight I ?' }, answer: { nl: ['Voor iedereen vanaf 18 jaar die zichzelf beter wil leren kennen en bewuster wil leven. Je hebt geen voorkennis nodig. Voor jongeren van 14 tot 19 jaar is er Tiener Insight.'], fr: ['À toute personne à partir de 18 ans qui veut mieux se connaître et vivre plus consciemment. Aucune connaissance préalable n’est nécessaire. Pour les jeunes de 14 à 19 ans, il y a Teen Insight.'] } },
-  { _id: 'faq-5', category: 'algemeen', order: 5, question: { nl: 'Wat betekent "the Power of Your Heart"?', en: 'What does "the Power of Your Heart" mean?', fr: 'Que signifie « the Power of Your Heart » ?' }, answer: { nl: ['Zo heten de seminars internationaal. Met "je hart" bedoelen we niet iets zweverigs, maar het deel van jezelf dat weet wat je echt belangrijk vindt. Deelnemers vertellen het vaak het best zelf: lees hun ervaringen bij elk seminar.'], fr: ['C’est le nom international des séminaires. Par « ton cœur », nous ne voulons pas dire quelque chose d’éthéré, mais la partie de toi qui sait ce qui compte vraiment pour toi. Les participants l’expliquent souvent le mieux eux-mêmes : lis leurs témoignages sur la page de chaque séminaire.'] } },
-  { _id: 'faq-6', category: 'algemeen', order: 6, question: { nl: 'Moet ik veel over mezelf vertellen?', en: 'Do I have to share a lot about myself?', fr: 'Dois-je beaucoup parler de moi ?' }, answer: { nl: ['Nee. Je bepaalt zelf wat en hoeveel je deelt. Niemand wordt verplicht om iets te vertellen.'], fr: ['Non. Tu décides toi-même de ce que tu partages, et de combien. Personne n’est obligé de raconter quoi que ce soit.'] } },
-  { _id: 'faq-7', category: 'praktisch', order: 7, question: { nl: 'Hoe ziet een seminardag eruit?', en: 'What does a seminar day look like?', fr: 'À quoi ressemble une journée de séminaire ?' }, answer: { nl: ['Een seminardag is lang: doorgaans van 9 tot 22 uur, met voldoende pauzes. De exacte uren vind je bij elke datum in de agenda.'], fr: ['Une journée de séminaire est longue : généralement de 9 h à 22 h, avec suffisamment de pauses. Les horaires exacts figurent à chaque date dans l’agenda.'] } },
-  { _id: 'faq-8', category: 'praktisch', order: 8, question: { nl: 'Met hoeveel mensen zit je in een seminar?', en: 'How many people are in a seminar?', fr: 'Combien de personnes participent à un séminaire ?' }, answer: { nl: ['Meestal met 20 tot 40 deelnemers, begeleid door een facilitator en een team van vrijwilligers. Je werkt ook vaak in kleine groepjes of met één partner.'], fr: ['Généralement entre 20 et 40 participants, accompagnés par un animateur et une équipe de bénévoles. Tu travailles aussi souvent en petits groupes ou avec un partenaire.'] } },
-  { _id: 'faq-9', category: 'praktisch', order: 9, question: { nl: 'In welke taal gaat een seminar door?', en: 'In which language is a seminar held?', fr: 'Dans quelle langue se déroule un séminaire ?' }, answer: { nl: ['Dat staat bij elke datum in de agenda. Sommige seminars worden in het Engels gegeven, met vertaling naar het Nederlands.'], fr: ['C’est indiqué à chaque date dans l’agenda. Certains séminaires sont donnés en anglais, avec traduction en néerlandais.'] } },
-  { _id: 'faq-10', category: 'praktisch', order: 10, question: { nl: 'Waar vinden de seminars plaats?', en: 'Where do the seminars take place?', fr: 'Où ont lieu les séminaires ?' }, answer: { nl: ['De seminars voor volwassenen vinden plaats in Antwerpen. Het exacte adres staat bij elke datum. Tiener Insight kan op een andere locatie doorgaan.'], fr: ['Les séminaires pour adultes ont lieu à Anvers. L’adresse exacte figure à chaque date. Teen Insight peut se dérouler dans un autre lieu.'] } },
-  { _id: 'faq-11', category: 'praktisch', order: 11, question: { nl: "Worden er foto's genomen?", en: 'Are photos taken?', fr: 'Des photos sont-elles prises ?' }, answer: { nl: ['Soms nemen we sfeerfoto\u2019s van de groep, nooit van individuele oefeningen. Bij je inschrijving kies je zelf of je daarop mag staan.'], fr: ['Nous prenons parfois des photos d’ambiance du groupe, jamais des exercices individuels. Lors de ton inscription, tu choisis toi-même si tu acceptes d’y figurer.'] } },
+  { _id: 'faq-5', category: 'algemeen', order: 5, question: { nl: 'Wat betekent "the Power of Your Heart"?', en: 'What does "the Power of Your Heart" mean?', fr: 'Que signifie « the Power of Your Heart » ?' }, answer: { nl: ['Zo heten de seminars internationaal. Met "je hart" bedoelen we niet iets zweverigs, maar het deel van jezelf dat weet wat je echt belangrijk vindt. Deelnemers vertellen het vaak het best zelf: lees hun ervaringen bij elk seminar.'], fr: ['C’est le nom international des séminaires. Par « ton cœur », nous ne voulons pas dire quelque chose de flou ou d’ésotérique, mais la partie de toi qui sait ce qui compte vraiment pour toi. Les participants l’expliquent souvent le mieux eux-mêmes : lis leurs témoignages sur la page de chaque séminaire.'] } },
+  { _id: 'faq-6', category: 'algemeen', order: 6, question: { nl: 'Moet ik veel over mezelf vertellen?', en: 'Do I have to share a lot about myself?', fr: 'Dois-je beaucoup parler de moi ?' }, answer: { nl: ['Nee. Je bepaalt zelf wat en hoeveel je deelt. Niemand wordt verplicht om iets te vertellen.'], fr: ['Non. Tu décides toi-même de ce que tu partages, et dans quelle mesure. Personne n’est obligé de raconter quoi que ce soit.'] } },
+  { _id: 'faq-7', category: 'praktisch', order: 7, question: { nl: 'Hoe ziet een seminardag eruit?', en: 'What does a seminar day look like?', fr: 'À quoi ressemble une journée de séminaire ?' }, answer: { nl: ['Een seminardag is lang: doorgaans van 9 tot 22 uur, met voldoende pauzes. De exacte uren vind je bij elke datum in de agenda.'], fr: ['Une journée de séminaire est longue : généralement de 9 h à 22 h, avec suffisamment de pauses. Les horaires exacts sont indiqués pour chaque date dans l’agenda.'] } },
+  { _id: 'faq-8', category: 'praktisch', order: 8, question: { nl: 'Met hoeveel mensen zit je in een seminar?', en: 'How many people are in a seminar?', fr: 'Combien de personnes participent à un séminaire ?' }, answer: { nl: ['Meestal met 20 tot 40 deelnemers, begeleid door een facilitator en een team van vrijwilligers. Je werkt ook vaak in kleine groepjes of met één partner.'], fr: ['Généralement entre 20 et 40 participants, accompagnés par un animateur ou une animatrice et une équipe de bénévoles. Tu travailles aussi souvent en petits groupes ou avec un partenaire.'] } },
+  { _id: 'faq-9', category: 'praktisch', order: 9, question: { nl: 'In welke taal gaat een seminar door?', en: 'In which language is a seminar held?', fr: 'Dans quelle langue se déroule un séminaire ?' }, answer: { nl: ['Dat staat bij elke datum in de agenda. Sommige seminars worden in het Engels gegeven, met vertaling naar het Nederlands.'], fr: ['C’est indiqué pour chaque date dans l’agenda. Certains séminaires sont donnés en anglais, avec traduction en néerlandais.'] } },
+  { _id: 'faq-10', category: 'praktisch', order: 10, question: { nl: 'Waar vinden de seminars plaats?', en: 'Where do the seminars take place?', fr: 'Où ont lieu les séminaires ?' }, answer: { nl: ['De seminars voor volwassenen vinden plaats in Antwerpen. Het exacte adres staat bij elke datum. Tiener Insight kan op een andere locatie doorgaan.'], fr: ['Les séminaires pour adultes ont lieu à Anvers. L’adresse exacte est indiquée pour chaque date. Teen Insight peut avoir lieu ailleurs.'] } },
+  { _id: 'faq-11', category: 'praktisch', order: 11, question: { nl: "Worden er foto's genomen?", en: 'Are photos taken?', fr: 'Des photos sont-elles prises ?' }, answer: { nl: ['Soms nemen we sfeerfoto\u2019s van de groep, nooit van individuele oefeningen. Bij je inschrijving kies je zelf of je daarop mag staan.'], fr: ['Nous prenons parfois des photos d’ambiance du groupe, jamais pendant les exercices individuels. Lors de ton inscription, tu choisis toi-même si tu acceptes d’y figurer.'] } },
   { _id: 'faq-12', category: 'praktisch', order: 12, question: { nl: 'Wat moet ik meebrengen?', en: 'What should I bring?', fr: 'Que dois-je apporter ?' }, answer: { nl: ['Alle praktische informatie krijg je in je bevestigingsmail.'], fr: ['Tu reçois toutes les informations pratiques dans ton e-mail de confirmation.'] } },
-  { _id: 'faq-13', category: 'betalen', order: 13, question: { nl: 'Wat kost een seminar?', en: 'What does a seminar cost?', fr: 'Combien coûte un séminaire ?' }, answer: { nl: ['De prijs staat bij elke datum in de agenda. Wie vroeg inschrijft, betaalt vaak een lagere vroegboekprijs. Volgde je het seminar al eerder? Dan kan je het opnieuw volgen aan een verlaagd herhaaltarief (audit).'], fr: ['Le prix figure à chaque date dans l’agenda. Si tu t’inscris tôt, tu paies souvent un tarif early bird plus bas. Tu as déjà suivi le séminaire ? Tu peux alors le refaire à un tarif de répétition réduit (audit).'] } },
+  { _id: 'faq-13', category: 'betalen', order: 13, question: { nl: 'Wat kost een seminar?', en: 'What does a seminar cost?', fr: 'Combien coûte un séminaire ?' }, answer: { nl: ['De prijs staat bij elke datum in de agenda. Wie vroeg inschrijft, betaalt vaak een lagere vroegboekprijs. Volgde je het seminar al eerder? Dan kan je het opnieuw volgen aan een verlaagd herhaaltarief (audit).'], fr: ['Le prix est indiqué pour chaque date dans l’agenda. Si tu t’inscris tôt, tu paies souvent un tarif early bird plus avantageux. Tu as déjà suivi le séminaire ? Tu peux alors le refaire au tarif audit, qui est réduit.'] } },
   { _id: 'faq-14', category: 'betalen', order: 14, question: { nl: 'Hoe kan ik betalen?', en: 'How can I pay?', fr: 'Comment puis-je payer ?' }, answer: { nl: ['Je betaalt online met Bancontact, iDEAL of kaart. Je kan ook overschrijven; je krijgt dan een gestructureerde mededeling. Je inschrijving is definitief zodra je betaling binnen is.'], fr: ['Tu paies en ligne par Bancontact, iDEAL ou carte. Tu peux aussi payer par virement ; tu reçois alors une communication structurée. Ton inscription est définitive dès réception de ton paiement.'] } },
   { _id: 'faq-15', category: 'betalen', order: 15, question: { nl: 'Kan ik een voorschot betalen?', en: 'Can I pay a deposit?', fr: 'Puis-je payer un acompte ?' }, answer: { nl: ['Bij sommige seminars kan je eerst een voorschot betalen en de rest later, via de persoonlijke betaallink in je e-mail.'], fr: ['Pour certains séminaires, tu peux d’abord payer un acompte et le solde plus tard, via le lien de paiement personnel dans ton e-mail.'] } },
-  { _id: 'faq-16', category: 'betalen', order: 16, question: { nl: 'Ik betaalde al een voorschot of word gesponsord. Hoe gaat dat?', en: 'I already paid a deposit or am sponsored. How does that work?', fr: 'J’ai déjà payé un acompte ou je suis sponsorisé·e. Comment ça se passe ?' }, answer: { nl: ['Vink het aan bij je inschrijving en vul het bedrag in. Wij controleren het en sturen je daarna een betaallink voor het resterende bedrag.'], fr: ['Coche-le lors de ton inscription et indique le montant. Nous le vérifions puis nous t’envoyons un lien de paiement pour le montant restant.'] } },
-  { _id: 'faq-17', category: 'betalen', order: 17, question: { nl: 'Kan ik een factuur krijgen?', en: 'Can I get an invoice?', fr: 'Puis-je recevoir une facture ?' }, answer: { nl: ['Ja. Duid bij je inschrijving aan dat je een factuur nodig hebt en vul de gegevens van je bedrijf of organisatie in, en laat ons weten of je met Peppol werkt.'], fr: ['Oui. Indique lors de ton inscription que tu as besoin d’une facture, remplis les données de ton entreprise ou organisation, et dis-nous si tu utilises Peppol.'] } },
-  { _id: 'faq-18', category: 'betalen', order: 18, question: { nl: 'Wat als ik niet kan komen?', en: 'What if I cannot attend?', fr: 'Et si je ne peux pas venir ?' }, answer: { nl: ['Laat het ons zo snel mogelijk weten via info@insightseminars.be. Wat er met je betaling gebeurt, lees je in onze algemene voorwaarden.'], fr: ['Préviens-nous le plus vite possible via info@insightseminars.be. Ce qu’il advient de ton paiement est expliqué dans nos conditions générales.'] } },
-  { _id: 'faq-19', category: 'tieners', order: 19, question: { nl: 'Hoe schrijf ik mijn tiener in?', en: 'How do I register my teenager?', fr: 'Comment inscrire mon ado ?' }, answer: { nl: ['Een ouder of voogd vult het inschrijvingsformulier in. Is je tiener jonger dan 18? Dan geef je in de laatste stap toestemming: je ondertekent online of je uploadt een ondertekend formulier.'], fr: ['Un parent ou tuteur remplit le formulaire d’inscription. Ton ado a moins de 18 ans ? Tu donnes alors ton accord à la dernière étape : tu signes en ligne ou tu télécharges un formulaire signé.'] } },
+  { _id: 'faq-16', category: 'betalen', order: 16, question: { nl: 'Ik betaalde al een voorschot of word gesponsord. Hoe gaat dat?', en: 'I already paid a deposit or am sponsored. How does that work?', fr: 'J’ai déjà payé un acompte ou j’ai un parrainage. Comment ça se passe ?' }, answer: { nl: ['Vink het aan bij je inschrijving en vul het bedrag in. Wij controleren het en sturen je daarna een betaallink voor het resterende bedrag.'], fr: ['Coche la case correspondante lors de ton inscription et indique le montant. Nous vérifions, puis nous t’envoyons un lien de paiement pour le solde.'] } },
+  { _id: 'faq-17', category: 'betalen', order: 17, question: { nl: 'Kan ik een factuur krijgen?', en: 'Can I get an invoice?', fr: 'Puis-je recevoir une facture ?' }, answer: { nl: ['Ja. Duid bij je inschrijving aan dat je een factuur nodig hebt en vul de gegevens van je bedrijf of organisatie in, en laat ons weten of je met Peppol werkt.'], fr: ['Oui. Indique lors de ton inscription que tu as besoin d’une facture, remplis les coordonnées de ton entreprise ou de ton organisation, et dis-nous si tu travailles avec Peppol.'] } },
+  { _id: 'faq-18', category: 'betalen', order: 18, question: { nl: 'Wat als ik niet kan komen?', en: 'What if I cannot attend?', fr: 'Et si je ne peux pas venir ?' }, answer: { nl: ['Laat het ons zo snel mogelijk weten via info@insightseminars.be. Wat er met je betaling gebeurt, lees je in onze algemene voorwaarden.'], fr: ['Préviens-nous le plus vite possible à l’adresse info@insightseminars.be. Tu trouveras dans nos conditions générales ce qu’il advient de ton paiement.'] } },
+  { _id: 'faq-19', category: 'tieners', order: 19, question: { nl: 'Hoe schrijf ik mijn tiener in?', en: 'How do I register my teenager?', fr: 'Comment inscrire mon ado ?' }, answer: { nl: ['Een ouder of voogd vult het inschrijvingsformulier in. Is je tiener jonger dan 18? Dan geef je in de laatste stap toestemming: je ondertekent online of je uploadt een ondertekend formulier.'], fr: ['Un parent ou tuteur remplit le formulaire d’inscription. Ton ado a moins de 18 ans ? Tu donnes alors ton autorisation à la dernière étape : tu signes en ligne ou tu envoies un formulaire signé.'] } },
   { _id: 'faq-20', category: 'tieners', order: 20, question: { nl: 'Mag mijn tiener zichzelf inschrijven?', en: 'Can my teenager register themselves?', fr: 'Mon ado peut-il s’inscrire lui-même ?' }, answer: { nl: ['Jongeren vanaf 18 jaar kunnen zichzelf inschrijven. Voor jongere tieners schrijft een ouder of voogd in.'], fr: ['Les jeunes à partir de 18 ans peuvent s’inscrire eux-mêmes. Pour les ados plus jeunes, c’est un parent ou tuteur qui les inscrit.'] } },
-  { _id: 'faq-21', category: 'tieners', order: 21, question: { nl: 'Wie begeleidt de tieners?', en: 'Who supervises the teenagers?', fr: 'Qui accompagne les ados ?' }, answer: { nl: ['Een ervaren facilitator en een team van volwassen vrijwilligers.'], fr: ['Un animateur expérimenté et une équipe de bénévoles adultes.'] } },
-  { _id: 'faq-22', category: 'tieners', order: 22, question: { nl: 'Ik ken Insight zelf niet. Kan ik eerst meer te weten komen?', en: "I don't know Insight myself. Can I learn more first?", fr: 'Je ne connais pas Insight moi-même. Puis-je d’abord en savoir plus ?' }, answer: { nl: ['Zeker. Kom naar een gratis infosessie of neem contact op, dan vertellen we je graag meer.'], fr: ['Bien sûr. Viens à une séance d’info gratuite ou contacte-nous, nous te parlerons volontiers davantage d’Insight.'] } },
-  { _id: 'faq-23', category: 'tieners', order: 23, question: { nl: 'Blijven de tieners overnachten?', en: 'Do the teenagers stay overnight?', fr: 'Les ados passent-ils la nuit sur place ?' }, answer: { nl: ['Dat hangt af van het seminar en de gekozen formule. Bij elke datum zie je of er een formule met overnachting is.'], fr: ['Cela dépend du séminaire et de la formule choisie. À chaque date, tu vois s’il existe une formule avec nuitée.'] } },
+  { _id: 'faq-21', category: 'tieners', order: 21, question: { nl: 'Wie begeleidt de tieners?', en: 'Who supervises the teenagers?', fr: 'Qui accompagne les ados ?' }, answer: { nl: ['Een ervaren facilitator en een team van volwassen vrijwilligers.'], fr: ['Un animateur ou une animatrice d’expérience et une équipe de bénévoles adultes.'] } },
+  { _id: 'faq-22', category: 'tieners', order: 22, question: { nl: 'Ik ken Insight zelf niet. Kan ik eerst meer te weten komen?', en: "I don't know Insight myself. Can I learn more first?", fr: 'Je ne connais pas Insight. Puis-je d’abord en savoir plus ?' }, answer: { nl: ['Zeker. Kom naar een gratis infosessie of neem contact op, dan vertellen we je graag meer.'], fr: ['Bien sûr. Viens à une séance d’info gratuite ou contacte-nous : nous t’en dirons volontiers plus.'] } },
+  { _id: 'faq-23', category: 'tieners', order: 23, question: { nl: 'Blijven de tieners overnachten?', en: 'Do the teenagers stay overnight?', fr: 'Les ados passent-ils la nuit sur place ?' }, answer: { nl: ['Dat hangt af van het seminar en de gekozen formule. Bij elke datum zie je of er een formule met overnachting is.'], fr: ['Cela dépend du séminaire et de la formule choisie. Pour chaque date, tu vois s’il existe une formule avec nuitée.'] } },
 ]
 
 export const homePage: HomePage = {
@@ -604,7 +604,7 @@ export const homePage: HomePage = {
     heading: { nl: 'Waar we voor staan', en: 'What we stand for', fr: 'Ce que nous défendons' },
     body: {
       nl: 'Insight Seminars België is een organisatie zonder winstoogmerk die sinds 1978 wereldwijd mensen helpt om bewuster, opener en vanuit hun hart te leven. Met vrijwilligers en ervaren facilitators maken we die ervaring ook in België en Nederland mogelijk.',
-      en: 'Insight Seminars België is a non-profit organisation that has helped people worldwide live more consciously, openly and from the heart since 1978. With volunteers and experienced facilitators, we make that experience possible in Belgium and the Netherlands too.', fr: 'Insight Seminars België est une organisation sans but lucratif qui aide, depuis 1978 et dans le monde entier, des personnes à vivre de façon plus consciente, plus ouverte et à partir du cœur. Avec des bénévoles et des facilitateurs expérimentés, nous rendons cette expérience possible en Belgique et aux Pays-Bas.',
+      en: 'Insight Seminars België is a non-profit organisation that has helped people worldwide live more consciously, openly and from the heart since 1978. With volunteers and experienced facilitators, we make that experience possible in Belgium and the Netherlands too.', fr: 'Insight Seminars België est une organisation sans but lucratif qui aide, depuis 1978 et dans le monde entier, des personnes à vivre de façon plus consciente, plus ouverte et à partir du cœur. Avec des bénévoles et des animateurs et animatrices d’expérience, nous rendons cette expérience possible en Belgique et aux Pays-Bas.',
     },
   },
   recognise: {
@@ -614,7 +614,7 @@ export const homePage: HomePage = {
     },
     situations: [
       { label: { nl: 'Je vindt het moeilijk om je grenzen aan te geven.', en: 'You find it hard to set your boundaries.', fr: 'Tu as du mal à poser tes limites.' }, target: 'infoSession' },
-      { label: { nl: 'Je loopt steeds vast in dezelfde reacties, thuis of op het werk.', en: 'You keep getting stuck in the same reactions, at home or at work.', fr: 'Tu restes bloqué·e dans les mêmes réactions, à la maison ou au travail.' }, target: 'infoSession' },
+      { label: { nl: 'Je loopt steeds vast in dezelfde reacties, thuis of op het werk.', en: 'You keep getting stuck in the same reactions, at home or at work.', fr: 'Tu retombes sans cesse dans les mêmes réactions, à la maison ou au travail.' }, target: 'infoSession' },
       { label: { nl: 'Je wil de tijd nemen om je eigen keuzes te onderzoeken.', en: 'You want to take the time to examine your own choices.', fr: 'Tu veux prendre le temps d’examiner tes propres choix.' }, target: 'infoSession' },
       { label: { nl: 'Je wil dieper op dingen ingaan, maar in je omgeving is dat niet echt de gewoonte.', en: "You want to go deeper into things, but that's not really the habit in your environment.", fr: 'Tu veux aller plus en profondeur, mais ce n’est pas vraiment l’habitude autour de toi.' }, target: 'infoSession' },
       { label: { nl: 'Sommige gebeurtenissen blijven langer aan je hangen dan je zou willen.', en: "Some events stick with you longer than you'd like.", fr: 'Certains événements te restent en tête plus longtemps que tu ne le voudrais.' }, target: 'infoSession' },
@@ -670,7 +670,7 @@ export const homePage: HomePage = {
     heading: { nl: 'Voor wie?', en: 'Who is it for?', fr: 'Pour qui ?' },
     body: {
       nl: 'Voor iedereen vanaf 18 jaar. Je hoeft niet al met persoonlijke ontwikkeling bezig te zijn. Het volstaat dat je voelt: er mag iets veranderen, ook al weet je nog niet precies wat.',
-      en: "For everyone aged 18 and over. You don't need to already be working on personal development. It's enough that you feel: something may change, even if you don't yet know exactly what.", fr: 'Pour toute personne à partir de 18 ans. Pas besoin d’être déjà engagé·e dans le développement personnel. Il suffit de sentir que quelque chose peut changer, même si tu ne sais pas encore exactement quoi.',
+      en: "For everyone aged 18 and over. You don't need to already be working on personal development. It's enough that you feel: something may change, even if you don't yet know exactly what.", fr: 'Pour toute personne à partir de 18 ans. Pas besoin d’avoir déjà une expérience du développement personnel. Il suffit de sentir que quelque chose peut changer, même si tu ne sais pas encore exactement quoi.',
     },
   },
   path: {
@@ -695,10 +695,10 @@ export const homePage: HomePage = {
 export const aboutPage: AboutPage = {
   hero: { title: { nl: 'Over Insight', en: 'About Insight', fr: 'À propos d’Insight' }, lead: { nl: 'Wat Insight is, hoe het werkt, en wie het in België mogelijk maakt.', en: 'What Insight is, how it works, and who makes it possible in Belgium.', fr: 'Ce qu’est Insight, comment ça fonctionne, et qui le rend possible en Belgique.' } },
   sections: [
-    { heading: { nl: 'Herken je dit?', en: 'Does this sound like you?', fr: 'Tu te reconnais ?' }, short: { nl: 'Heb je soms het gevoel dat er meer in je leven zit, maar weet je niet precies wat? Loop je steeds tegen dezelfde dingen aan?', en: 'Do you sometimes feel there is more to your life, but not quite know what? Do you keep running into the same things?', fr: 'As-tu parfois le sentiment que ta vie pourrait t’offrir davantage, sans savoir exactement quoi ? Te heurtes-tu toujours aux mêmes choses ?' }, more: { nl: 'Misschien wil je meer verbinding, beter begrijpen waarom je doet wat je doet, of ontdekken wat je zelf wil, los van de verwachtingen van anderen. Je hoeft daarvoor niet precies te weten wat er aan de hand is, en je hoeft ook nog niet bezig te zijn met persoonlijke ontwikkeling. Nieuwsgierigheid is genoeg.', fr: 'Peut-être veux-tu plus de lien, mieux comprendre pourquoi tu fais ce que tu fais, ou découvrir ce que tu veux toi-même, indépendamment des attentes des autres. Pour cela, tu n’as pas besoin de savoir exactement ce qui se passe, ni d’être déjà engagé·e dans le développement personnel. La curiosité suffit.' } },
+    { heading: { nl: 'Herken je dit?', en: 'Does this sound like you?', fr: 'Tu te reconnais ?' }, short: { nl: 'Heb je soms het gevoel dat er meer in je leven zit, maar weet je niet precies wat? Loop je steeds tegen dezelfde dingen aan?', en: 'Do you sometimes feel there is more to your life, but not quite know what? Do you keep running into the same things?', fr: 'As-tu parfois le sentiment que ta vie pourrait t’offrir davantage, sans savoir exactement quoi ? Te heurtes-tu toujours aux mêmes choses ?' }, more: { nl: 'Misschien wil je meer verbinding, beter begrijpen waarom je doet wat je doet, of ontdekken wat je zelf wil, los van de verwachtingen van anderen. Je hoeft daarvoor niet precies te weten wat er aan de hand is, en je hoeft ook nog niet bezig te zijn met persoonlijke ontwikkeling. Nieuwsgierigheid is genoeg.', fr: 'Peut-être veux-tu plus de lien, mieux comprendre pourquoi tu fais ce que tu fais, ou découvrir ce que tu veux toi-même, indépendamment des attentes des autres. Pour cela, tu n’as pas besoin de savoir exactement ce qui se passe, ni d’avoir déjà une expérience du développement personnel. La curiosité suffit.' } },
     { heading: { nl: 'Wat is Insight?', en: 'What is Insight?', fr: 'Qu’est-ce qu’Insight ?' }, short: { nl: 'Insight is een intensieve, ervaringsgerichte training waarin je onderzoekt hoe jij in het leven staat: je patronen, je keuzes, je relaties en je grenzen.', en: 'Insight is an intensive, experiential training in which you explore how you relate to life: your patterns, choices, relationships and boundaries.', fr: 'Insight est une formation intensive et expérientielle dans laquelle tu explores ta manière d’être dans la vie : tes schémas, tes choix, tes relations et tes limites.' }, more: { nl: 'Je ontdekt waar je jezelf tegenhoudt, waar je meer vrijheid kan ervaren en wat voor jou echt belangrijk is. Dat doe je niet alleen met je hoofd. Je ervaart het, in contact met jezelf en met anderen. Insight is geen therapie en geen religie: het is een educatief programma waarin je zelf ervaart wat voor jou werkt.', fr: 'Tu découvres où tu te freines toi-même, où tu peux vivre plus de liberté et ce qui compte vraiment pour toi. Tu ne le fais pas seulement avec ta tête. Tu le vis, en contact avec toi-même et avec les autres. Insight n’est ni une thérapie ni une religion : c’est un programme éducatif dans lequel tu expérimentes toi-même ce qui fonctionne pour toi.' } },
-    { heading: { nl: 'Hoe werkt de training?', en: 'How does the training work?', fr: 'Comment fonctionne la formation ?' }, short: { nl: 'Je praat niet alleen over wat je wil veranderen, je gaat ermee aan de slag: met oefeningen, gesprekken en interactie.', en: 'You not only talk about what you want to change, you work with it: through exercises, conversations and interaction.', fr: 'Tu ne fais pas que parler de ce que tu veux changer, tu t’y mets concrètement : avec des exercices, des échanges et des interactions.' }, more: { nl: 'Soms is dat confronterend, soms verrassend, soms net heel licht en speels. Je kijkt naar wat er echt gebeurt, in plaats van naar het verhaal dat je erover vertelt. Je oefent om aanwezig te blijven als iets ongemakkelijk wordt, en je ontdekt je automatische reacties, zodat je ruimte krijgt voor nieuwe keuzes.', fr: 'Parfois c’est confrontant, parfois surprenant, parfois au contraire très léger et ludique. Tu regardes ce qui se passe vraiment, plutôt que l’histoire que tu te racontes à ce sujet. Tu t’exerces à rester présent·e quand quelque chose devient inconfortable, et tu découvres tes réactions automatiques, pour faire de la place à de nouveaux choix.' } },
-    { heading: { nl: 'Intensief, maar praktisch', en: 'Intensive, but practical', fr: 'Intensif, mais pratique' }, short: { nl: 'Een seminar duurt maar een paar dagen, maar de dagen zijn lang. Waar andere vormen van persoonlijke ontwikkeling soms maandenlang één gesprek per week vragen, beleef je bij Insight in korte tijd heel veel.', en: 'A seminar lasts only a few days, but the days are long. Where other forms of personal development sometimes take months of one conversation a week, at Insight you experience a great deal in a short time.', fr: 'Un séminaire ne dure que quelques jours, mais ce sont de longues journées. Là où d’autres formes de développement personnel demandent parfois un entretien par semaine pendant des mois, chez Insight tu vis énormément de choses en peu de temps.' }, more: { nl: 'Niet omdat je na een paar dagen "klaar" bent, maar omdat een intensieve ervaring soms zichtbaar en voelbaar maakt waar je anders maanden omheen blijft lopen.', fr: 'Non pas parce que tu serais « fini·e » après quelques jours, mais parce qu’une expérience intensive rend parfois visible et palpable ce que tu contournes sinon pendant des mois.' } },
+    { heading: { nl: 'Hoe werkt de training?', en: 'How does the training work?', fr: 'Comment fonctionne la formation ?' }, short: { nl: 'Je praat niet alleen over wat je wil veranderen, je gaat ermee aan de slag: met oefeningen, gesprekken en interactie.', en: 'You not only talk about what you want to change, you work with it: through exercises, conversations and interaction.', fr: 'Tu ne fais pas que parler de ce que tu veux changer, tu t’y mets concrètement : avec des exercices, des échanges et des interactions.' }, more: { nl: 'Soms is dat confronterend, soms verrassend, soms net heel licht en speels. Je kijkt naar wat er echt gebeurt, in plaats van naar het verhaal dat je erover vertelt. Je oefent om aanwezig te blijven als iets ongemakkelijk wordt, en je ontdekt je automatische reacties, zodat je ruimte krijgt voor nieuwe keuzes.', fr: 'Parfois c’est confrontant, parfois surprenant, parfois au contraire très léger et ludique. Tu regardes ce qui se passe vraiment, plutôt que l’histoire que tu te racontes à ce sujet. Tu t’exerces à rester pleinement là quand quelque chose devient inconfortable, et tu découvres tes réactions automatiques, pour faire de la place à de nouveaux choix.' } },
+    { heading: { nl: 'Intensief, maar praktisch', en: 'Intensive, but practical', fr: 'Intensif, mais pratique' }, short: { nl: 'Een seminar duurt maar een paar dagen, maar de dagen zijn lang. Waar andere vormen van persoonlijke ontwikkeling soms maandenlang één gesprek per week vragen, beleef je bij Insight in korte tijd heel veel.', en: 'A seminar lasts only a few days, but the days are long. Where other forms of personal development sometimes take months of one conversation a week, at Insight you experience a great deal in a short time.', fr: 'Un séminaire ne dure que quelques jours, mais ce sont de longues journées. Là où d’autres formes de développement personnel demandent parfois un entretien par semaine pendant des mois, chez Insight tu vis énormément de choses en peu de temps.' }, more: { nl: 'Niet omdat je na een paar dagen "klaar" bent, maar omdat een intensieve ervaring soms zichtbaar en voelbaar maakt waar je anders maanden omheen blijft lopen.', fr: 'Non pas parce que tout serait « réglé » après quelques jours, mais parce qu’une expérience intensive rend parfois visible et palpable ce que tu contournes sinon pendant des mois.' } },
   ],
   benefits: {
     heading: { nl: 'Wat kan Insight je brengen?', en: 'What can Insight bring you?', fr: 'Que peut t’apporter Insight ?' },
@@ -726,7 +726,7 @@ export const aboutPage: AboutPage = {
   testimonials: [],
   facilitatorsIntro: { nl: 'De seminars worden geleid door ervaren Insight-facilitators.', en: 'The seminars are led by experienced Insight facilitators.', fr: 'Les séminaires sont animés par des animateurs Insight expérimentés.' },
   support: { heading: { nl: 'Steun Insight', en: 'Support Insight', fr: 'Soutenir Insight' }, body: { nl: 'Insight Seminars België werkt zonder winstoogmerk. Met een gift help je om seminars in België mogelijk te maken. Je kan een bedrag overschrijven naar {iban} op naam van {accountHolder}, met als mededeling "gift". Dank je wel!', en: 'Insight Seminars België is a non-profit. With a gift you help make seminars in Belgium possible. You can transfer an amount to {iban} in the name of {accountHolder}, with "gift" as the reference. Thank you!', fr: 'Insight Seminars België est une organisation sans but lucratif. Par un don, tu aides à rendre possibles les séminaires en Belgique. Tu peux virer un montant sur le compte {iban} au nom de {accountHolder}, avec la communication « don ». Merci beaucoup !' } },
-  closing: { heading: { nl: 'Klaar om te beginnen?', en: 'Ready to begin?', fr: 'Prêt·e à commencer ?' } },
+  closing: { heading: { nl: 'Klaar om te beginnen?', en: 'Ready to begin?', fr: 'On commence ?' } },
   gallery: [
     {
       src: '/images/gallery/about-1.png',
