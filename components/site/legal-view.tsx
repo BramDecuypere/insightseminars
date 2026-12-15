@@ -38,11 +38,17 @@ export async function LegalView({
 
           {hasBody ? (
             <div className="mt-8 space-y-4">
-              {body.map((p, i) => (
-                <p key={i} className="type-body text-inkt">
-                  {p}
-                </p>
-              ))}
+              {body.map((p, i) =>
+                p.startsWith('## ') ? (
+                  <h2 key={i} className="type-h3 pt-4 text-inkt text-balance">
+                    {p.slice(3)}
+                  </h2>
+                ) : (
+                  <p key={i} className="type-body text-inkt">
+                    {p}
+                  </p>
+                ),
+              )}
             </div>
           ) : (
             <p className="type-body mt-8 rounded-panel bg-mist p-6 text-leisteen">{placeholder}</p>

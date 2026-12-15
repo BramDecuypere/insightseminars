@@ -15,6 +15,7 @@ import type {
   Testimonial,
   Venue,
 } from './types'
+import { legalTexts } from './legal-texts'
 
 /**
  * Seed content (brief §13), Flemish Dutch with English translations for the
@@ -852,7 +853,7 @@ export const contactPage: ContactPage = {
 }
 
 export const legalPages: LegalPage[] = [
-  { kind: 'privacy', title: { nl: 'Privacyverklaring', en: 'Privacy statement', fr: 'Déclaration de confidentialité' }, version: '2026-09', updatedAt: '2026-09-16', body: { nl: [] } },
-  { kind: 'terms', title: { nl: 'Algemene voorwaarden', en: 'Terms and conditions', fr: 'Conditions générales' }, version: '2026-09', updatedAt: '2026-09-16', body: { nl: [] } },
-  { kind: 'safeguarding', title: { nl: 'Veiligheid en gedragscode', en: 'Safeguarding and code of conduct', fr: 'Sécurité et code de conduite' }, version: '2026-09', updatedAt: '2026-09-16', body: { nl: [] } },
+  { kind: 'privacy', title: { nl: 'Privacyverklaring', en: 'Privacy statement', fr: 'Déclaration de confidentialité' }, version: '2026-09', updatedAt: '2026-09-16', body: legalTexts.privacy },
+  { kind: 'terms', title: { nl: 'Algemene voorwaarden', en: 'Terms and conditions', fr: 'Conditions générales' }, version: '2026-09', updatedAt: '2026-09-16', body: legalTexts.terms },
+  { kind: 'safeguarding', title: { nl: 'Veiligheid en gedragscode', en: 'Safeguarding and code of conduct', fr: 'Sécurité et code de conduite' }, version: '2026-09', updatedAt: '2026-09-16', body: legalTexts.safeguarding },
 ]
