@@ -242,7 +242,6 @@ export default async function AboutPage({ params }: Props) {
                   role={pick(f.role, l)}
                   bio={f.shortBio ? [pick(f.shortBio, l)] : pickRich(f.bio, l)}
                   locale={l}
-                  photoSize="portrait"
                 />
               ))}
             </ul>
